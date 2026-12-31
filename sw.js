@@ -1,5 +1,5 @@
 // 離線功能：網頁優先抓最新版，沒網路或太慢就用上次存的
-const P="divination-",V=P+"e7855b212f",HOME=new URL("./",self.location).href;
+const P="divination-",V=P+"4c62fddf84",HOME=new URL("./",self.location).href;
 const FILES=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(P)&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

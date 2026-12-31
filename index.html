@@ -334,12 +334,12 @@ body{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-ins
 .bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.appin .btn{min-height:44px;font-size:15px}
 #insBtn{width:100%;margin-top:12px}#insBtn[hidden]{display:none}#bkMsg{color:var(--accent)}#bkMsg:empty{display:none}
 
-/* ---- 電腦版（寬 1000px 以上）：左側選單、方向總覽、滑鼠提示 ---- */
-.brand,.swho{display:none}
+/* ---- 電腦版（寬 1000px 以上）：左側選單、各頁左看盤右看說明、滑鼠提示 ---- */
+.brand,.swho,.xe{display:none}
 @media(min-width:1000px){
 html{color-scheme:dark}
 body{padding:0 28px 48px 236px}
-body .wrap,body.astro .wrap{max-width:1040px;padding-top:20px}
+body .wrap,body.astro .wrap{max-width:1560px;padding-top:20px}
 #side{position:fixed;left:0;top:0;bottom:0;width:208px;background:var(--panel);border-right:1px solid var(--line);padding:26px 14px;display:flex;flex-direction:column;gap:22px;overflow:auto;z-index:2}
 .brand{display:block;font-family:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;font-size:22px;font-weight:700;letter-spacing:.2em;padding:0 12px}
 #side .mode{display:grid;grid-template-columns:1fr;gap:4px;background:none;border:0;padding:0;margin:0}
@@ -349,8 +349,7 @@ body .wrap,body.astro .wrap{max-width:1040px;padding-top:20px}
 /* 選人已經在左邊，頁面裡的就收起來 */
 #wPick,#zPick{display:none}
 #app-way header{display:none}
-body.way .wrap{max-width:1560px}
-#app-way #wOut.pc{max-width:none;margin:0;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+#app-way #wOut.pc,#app-zw #zOut.pc,#app-astro #aOut.pc,#app-astro #kOut.pc{display:grid;grid-template-areas:none;margin-top:0;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 .pM{display:grid;gap:13px;min-width:0}.pM>*{min-width:0}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:20px}.ph h1{font-size:25px;letter-spacing:.06em}.ph .wyr{margin:0;width:260px;flex:none}.ph .wyr button{min-height:44px;padding:4px;font-size:15px;line-height:1.3}
 .pc .wtop{display:grid;grid-template-columns:1.15fr 1fr;padding:14px 18px;gap:0 20px}.pc .wtop h2{font-size:23px}.pc .wtop p{font-size:15px}.pc .wtop .ag{font-size:13px}
@@ -362,7 +361,7 @@ body.way .wrap{max-width:1560px}
 .pa[aria-pressed=true],.ev2[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px;background:var(--panel2)}
 .pch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pch h2{font-size:20px}.pch .fl{font-size:14px;color:var(--mute)}.pch .nv{margin-left:auto;display:flex;gap:6px}.pch .nv .btn{padding:4px 13px;min-height:36px;font-size:15px}.pc .btn:disabled{opacity:.35;cursor:default}
 .pl{font-size:13px;border:1px solid #6d7178;border-radius:20px;padding:1px 10px;color:var(--ink)}.pl.up{border-color:#7fa6c9;color:#a9c6de}.pl.down{border:1px dashed #cf8877;color:#dba394}
-.pc .ystrip{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:10px 0}.pc .ystrip button{min-height:46px;padding:4px 0;font-size:12px}.pc .ystrip button b{font-size:14px;white-space:nowrap}.pc .ystrip button[aria-pressed=true]{background:var(--panel2);border-color:var(--accent);border-top-width:3px}
+.pc .ystrip{grid-template-columns:repeat(var(--n,12),minmax(0,1fr));gap:5px;margin:10px 0}.pc .ystrip button{min-height:46px;padding:4px 0;font-size:12px}.pc .ystrip button b{font-size:14px;white-space:nowrap}.pc .ystrip button[aria-pressed=true]{background:var(--panel2);border-color:var(--accent);border-top-width:3px}
 .pc .ystrip button.up[aria-pressed=true]{border-top-color:#7fa6c9}.pc .ystrip button.down[aria-pressed=true]{border-top-color:#cf8877}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .wk{display:contents}.wk span{background:var(--panel2);text-align:center;font-size:13px;color:var(--mute);padding:5px 0}
@@ -371,16 +370,54 @@ body.way .wrap{max-width:1560px}
 .ev2{display:block;width:100%;background:var(--panel2);border:1px solid var(--line);border-left:3px solid #7fa6c9;border-radius:0 6px 6px 0;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:4px 6px;cursor:pointer;overflow-wrap:anywhere}.ev2 small{display:block;font-size:12px;color:var(--mute)}
 .ev2.hard{border-left:3px dashed #cf8877}.ev2.mon1{border-left-color:var(--accent)}
 .pD{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
-.pt{position:sticky;top:0;display:grid;grid-template-columns:repeat(4,auto);background:var(--panel);border-bottom:1px solid var(--line);z-index:1}.pt button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer;white-space:nowrap}.pt button:hover{color:var(--ink)}.pt button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.pt{position:sticky;top:0;display:grid;grid-auto-flow:column;grid-auto-columns:auto;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}.pt button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer;white-space:nowrap}.pt button:hover{color:var(--ink)}.pt button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
 .pb{padding:18px;display:grid;gap:12px;min-width:0}.pb>*{min-width:0}.pb h2{font-size:21px;line-height:1.45}.pb h2.nx{border-top:1px solid var(--line);padding-top:16px}.pb .k,.pb .mut{font-size:14px;color:var(--mute)}
 .pb .txt{font-size:15px;line-height:1.75;color:var(--txt)}.pb .txt p+p{margin-top:8px}.pb .txt ul{padding-left:1.1em;margin:2px 0 6px}
 .pb a.btn{text-align:center;text-decoration:none;color:var(--accent)}.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pn .btn{padding:9px 4px;letter-spacing:0}
 .pb .wa{background:none;border:0;padding:0}.pb .wa h4:first-child{margin-top:0}.pb .wcal .appin{padding:0}.pl3{display:grid;gap:8px}.wgo.one{grid-template-columns:1fr}
+/* 紫微、星盤、盤勢 */
+.ph h1{text-wrap:balance}.pseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.pseg button{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;min-height:42px;padding:4px 16px;cursor:pointer;white-space:nowrap}.pseg button+button{border-left:1px solid var(--line)}.pseg button:hover{color:var(--ink);background:var(--panel)}.pseg button[aria-pressed=true]{background:var(--panel2);color:var(--accent)}
+.pM>.warn,#aOut.pc .warn{margin:0!important}.pc .lead{font-size:16px;line-height:1.7;padding:12px 16px}
+.pb h3.nx{font-size:15px;font-weight:600;color:var(--accent)}.pb h3:first-child{margin-top:0}.pb .txt h3{font-size:14px;color:var(--accent);font-weight:600;margin-top:12px}.pb .txt h3+p{margin-top:2px}.pb .hint{margin-top:0}
+.ev2.plain{border-left-color:#6d7178}
+.pb .read{background:none;border:0;padding:0;margin:0}.pb .read .say{font-size:16px}.pb .tr{background:none;border:0;padding:0;margin:0}.pb .tr h3{font-size:21px;line-height:1.45}.pb .read h2 .t{font-size:inherit}
+.pb .life:first-child{margin-top:0}.pb .evs>li:first-child{border-top:0;padding-top:0}.pb .atab{font-size:14px}.pb .atab td,.pb .atab th{padding:8px 6px}.pb .evd small{display:block;color:var(--mute);font-size:13px;margin-top:8px}.pb .ev{grid-template-columns:minmax(0,1fr);gap:2px}
+.pb .btn{min-height:42px}.pb .bar{grid-template-columns:4em minmax(0,1fr) 1.6em}
+.pc button.cur b{color:var(--accent)}
+/* 紫微 */
+#app-zw:has(#zOut.pc)>header,#app-zw:has(#zOut.pc) #zPick{display:none}
+#zOut.pc.solo{grid-template-columns:minmax(0,1fr)!important}#zOut.pc.solo section{max-width:640px}
+.pc .zsum{padding:14px 18px}.pc .zsum .big{font-size:18px}.pc .zsum dl{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px 18px;margin-top:8px}.pc .zsum dd{font-size:15px}
+.pc .pstep{display:grid;gap:0}.pc .zg{gap:6px}.pc .zg>button{min-height:clamp(92px,calc((100vh - 400px)/4),165px);padding:8px 6px;border-radius:10px}.pc .zg>button:hover{background:var(--panel2)}
+.pc .zg>button b{font-size:18px}.pc .zg>button b small{display:inline;margin-left:6px;font-size:13px}.pc .zg .s{font-size:14px;line-height:1.45}.pc .zg .s em{font-size:12px}.pc .zg .e{font-size:13px}.pc .zg .e small{font-size:12px}.pc .zg>.ctr{font-size:14px;line-height:1.8}.pc .zg>.ctr b{font-size:17px}
+.pb #zPal{background:none;border:0;padding:0;margin:0}
+.play{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}.play h3{font-size:14px;color:var(--accent);font-weight:600}.play button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:4px 10px;cursor:pointer}.play button:hover{border-color:var(--mute)}.play button[aria-pressed=true]{border-color:var(--accent)}
+/* 星盤 */
+#app-astro:is(.done,.insky)>header,#app-astro:is(.done,.insky)>#aSub,#app-astro.done:not(.insky) #aForm,#app-astro.done #aSaved,#sky>.anarrow{display:none}
+#app-astro:not(.done) #aOut,#aOut.pc #aMore{display:none}
+#app-astro #aOut.pc{grid-template-rows:auto 1fr;row-gap:13px}#aOut.pc #aSum{grid-area:1/1;display:grid;gap:13px}#aOut.pc #aWheel{grid-area:2/1;align-self:start}#aOut.pc #aRead{grid-area:1/2/3/3;align-self:stretch}#aOut.pc #aWheel>div{position:static}
+.pc .big3{grid-template-columns:repeat(auto-fit,minmax(0,1fr));margin:0}.pc .big3 button{grid-template-columns:minmax(0,1fr);gap:0;padding:10px 14px;align-content:start}.pc .big3 b{font-size:19px;grid-row:auto;order:1}.pc .big3 p{font-size:14px;line-height:1.55;order:2;color:var(--txt)}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,250px);gap:18px;align-items:start}.pc .wheel{max-width:min(100%,max(420px,calc(100vh - 330px)))}.pw>*{min-width:0}
+.plist{display:grid;gap:4px}.pw>.plist:not(.wideb){gap:3px}.pw>.plist:not(.wideb) button{min-height:38px;padding:2px 11px;line-height:1.3}.plist:not(.wideb,.two) span{text-align:right}.plist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.4;padding:5px 11px;cursor:pointer;min-height:44px;align-content:center}.plist b{font-weight:600}.plist span{color:var(--txt)}.plist small{font-size:12px;color:var(--mute)}.plist small:last-child{text-align:right}
+.plist.wideb button{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--mix)}.plist.wideb button.soft{border-left-color:var(--soft)}.plist.wideb button.hard{border-left:3px dashed var(--hard)}.plist.wideb button:first-child{border-left-color:var(--accent)}.plist.wideb span,.plist.two span{font-size:12px;color:var(--mute)}
+.plist.two{grid-template-columns:1fr 1fr;margin-top:10px}
+.plist button:hover,.pc .big3 button:hover{background:var(--panel2);border-color:var(--mute)}.plist button[aria-pressed=true],.pc .big3 button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px;background:var(--panel2)}
+.pc .wheel .sg.on path{fill-opacity:.6;stroke:var(--accent)}.pc .wheel .hs.on circle{stroke:var(--accent)}.pc .wheel .ot.on circle{fill:#7fa6c9}.pc .wheel .ot.on text{fill:#10161c}
+#kMain{display:grid;gap:13px;min-width:0}#kMain>*{min-width:0}#kMain .ystrip,.pstep .ystrip{margin:0}.pstep{gap:10px!important}.pc .tl{margin-top:8px}.pc .tl>*{grid-template-columns:9em minmax(0,1fr)}.pc .tl button{min-height:34px;padding:0 6px}.pc .tl .tlh{padding:0 6px}.pc .tl button[aria-pressed=true]{background:var(--panel2);outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+/* 小六壬 */
+#app-xlr{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:32px;max-width:1280px;margin:0 auto}
+#app-xlr>header,#app-xlr>.note{grid-column:1/-1}#app-xlr>*{grid-column:1;min-width:0}#app-xlr>#result,#app-xlr>.xe{grid-column:2;grid-row:2/5}#app-xlr .xe{display:block;align-self:start;border:1px dashed var(--line);border-radius:10px;padding:48px 24px;text-align:center;color:var(--mute)}
+#result[style*="block"]~.xe{display:none!important}#app-xlr #result{margin-top:0}#result .sec:first-child{margin-top:0}
 .pt button:focus-visible{outline-offset:-3px!important}
 .pc button:focus-visible,#side button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 }
-@media(min-width:1360px){#app-way #wOut.pc{grid-template-columns:minmax(0,1fr) 380px}}
-@media(min-width:1000px) and (max-width:1180px){#app-way #wOut.pc{grid-template-columns:minmax(0,1fr) 290px;gap:16px}body{padding-left:192px;padding-right:18px}#side{width:174px;padding-inline:10px}.pc .ystrip button{font-size:11px}.pc .ystrip button b{font-size:13px}.pc .wtop{padding:16px}.pc .ev2{font-size:13px;padding:4px 5px}.pt button{font-size:13px}.ph h1{font-size:21px;letter-spacing:.02em}.ph .wyr{width:210px}.pas{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pas:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.pa b{justify-content:flex-start}}
+@media(min-width:1360px){#app-way #wOut.pc,#app-zw #zOut.pc,#app-astro #aOut.pc,#app-astro #kOut.pc{grid-template-columns:minmax(0,1fr) 380px}}
+@media(min-width:1000px) and (max-width:1220px){#kMain .ystrip{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.pw{grid-template-columns:minmax(0,1fr)}.pw .plist{grid-template-columns:1fr 1fr}.pc .wheel{max-width:440px}.pseg button{padding:4px 9px;font-size:14px}.pc .big3 button{padding:9px 10px}}
+@media(min-width:1000px) and (max-width:1439.9px){.pstep .ystrip{grid-template-columns:repeat(var(--m),minmax(0,1fr))}}
+@media(min-width:1181px) and (max-width:1279px){.pas{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pas:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){#result[style*="block"]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}}
+@media(min-width:1000px) and (max-width:1180px){#app-way #wOut.pc,#app-zw #zOut.pc,#app-astro #aOut.pc,#app-astro #kOut.pc{grid-template-columns:minmax(0,1fr) 290px;gap:16px}body{padding-left:192px;padding-right:18px}#side{width:174px;padding-inline:10px}.pc .ystrip button{font-size:11px}.pc .ystrip button b{font-size:13px}.pc .wtop{padding:16px}.pc .ev2{font-size:13px;padding:4px 5px}.pt button{font-size:13px}.ph h1{font-size:21px;letter-spacing:.02em}.ph .wyr{width:210px}.pas{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pas:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.pa b{justify-content:flex-start}}
 /* 滑鼠停在名詞上的說明 */
 #tip.near{bottom:auto;transform:none;width:min(360px,calc(100% - 24px));max-height:50vh}#tip.hov{pointer-events:none;padding-right:16px}
 
@@ -397,6 +434,7 @@ body.way .wrap{max-width:1560px}
   <div class="now" id="nowbox"></div>
 </header>
 
+<div class="xl">
 <label class="f" for="q">所問之事（選填，會帶入複製內容）</label>
 <textarea id="q" rows="2" placeholder="例：這次的合作案能否順利談成？"></textarea>
 
@@ -441,7 +479,9 @@ body.way .wrap{max-width:1560px}
   <button class="cast" id="castN">起　卦</button>
 </div>
 
-<div id="result">
+</div>
+
+<div id="result"><div class="ra">
   <div class="sec"><button type="button" class="t" data-t="落宮">落 宮</button></div>
   <div class="main" id="mainCard"></div>
   <div class="answer" id="answer"></div>
@@ -456,6 +496,7 @@ body.way .wrap{max-width:1560px}
   <div class="chain" id="chain"></div>
   <div class="trend" id="trend"></div>
 
+  </div><div class="rb">
   <div class="sec"><button type="button" class="t" data-t="掌訣">掌 訣</button></div>
   <div class="hand" id="hand"></div>
   <div class="fingers"><span>食指</span><span>中指</span><span>無名指</span></div>
@@ -475,7 +516,8 @@ body.way .wrap{max-width:1560px}
     <button class="btn" id="viewBtn">預覽</button>
   </div>
   <pre id="copyText"></pre>
-</div>
+</div></div>
+<div class="xe">選好想問的事，按左邊的起卦，結果會出現在這裡。</div>
 
 <div class="sec" id="histSec" style="display:none">紀 錄</div>
 <div class="hist" id="hist"></div>
@@ -917,7 +959,7 @@ function render(o,r){
 
   drawTopic();
   $("result").style.display="block";
-  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  if(matchMedia("(min-width:1000px)").matches)scrollTo(0,0);else $("result").scrollIntoView({behavior:"smooth",block:"start"});
   if(!r)saveHist({t:Date.now(),q,topic,when:o.when,n:F.n,cls:F.cls,o});
 }
 function buildText(){
@@ -1645,7 +1687,9 @@ $("aForm").onsubmit=e=>{e.preventDefault();const r=readForm();
 formUI();
 
 // ---- 結果
+const pc=matchMedia("(min-width:1000px)");
 let inp=null,ch=null,pick="sun",tab="p",aiText="";
+let foc={k:"p"},pane="",whyOpen=true; // 電腦版右邊正在看的東西
 const dm=l=>{const t=Math.floor(C.norm(l)*60+1e-6);return `${pad(Math.floor(t/60)%30)}°${pad(t%60)}′`};
 const si=l=>C.signOf(l);
 const all=()=>ch.pts.concat(ch.unk?[]:[{id:"asc",lon:ch.asc,house:1},{id:"mc",lon:ch.mc,house:C.houseOf(ch.mc,ch.cusps)}]);
@@ -1655,10 +1699,13 @@ const shift=id=>ch.shifts.find(s=>s.id===id);
 
 function show(i,quiet){
   inp=i;document.dispatchEvent(new CustomEvent("who",{detail:i}));ch=C.chart(i,set);if(!pt(pick))pick="sun";
-  $("aOut").hidden=false;
-  drawSum();drawWheel();drawRead();drawMore();drawSaved();
-  if(!quiet)$("aOut").scrollIntoView({behavior:"smooth",block:"start"});
+  $("aOut").hidden=false;foc={k:"p"};done(true);
+  drawAll();drawSaved();
+  if(pc.matches){if(!quiet)scrollTo(0,0)}else if(!quiet)$("aOut").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function drawAll(open){$("aOut").classList.toggle("pc",pc.matches);if(pc.matches)drawPC();else{drawSum();drawWheel();drawRead();drawMore(open)}}
+// 電腦版看結果時，把表單收起來
+function done(on){$("app-astro").classList.toggle("done",on)}
 function drawSum(){
   const s=S[si(pt("sun").lon)],m=S[si(pt("moon").lon)],a=ch.unk?null:S[si(ch.asc)],ms=shift("moon"),ss=shift("sun");
   const lead=(a?`別人先看到的你${a.adj}；`:"")+(ms?"":`${a?"心裡":"你心裡"}最需要${m.need}；`)+(ss?"":`真正想活出的是「${s.goal}」。`);
@@ -1670,6 +1717,7 @@ function drawSum(){
   if(ch.time.note==="gap")w.push("你填的時間因為時鐘撥快而不存在，結果只能參考。");
   if(ch.fallback)w.push(`這個緯度太靠近南北極，${tbtn("普拉西德制")}算不出來，已改用${tbtn("整宮制")}。`);
   ch.near.forEach(x=>w.push(`${B[x.id].n}很靠近星座交界：出生時間${x.early?"早":"晚"} 5 分鐘內，就可能變成${S[x.to].n}。`));
+  if(pc.matches){$("aSum").innerHTML=`<div class="ph"><h1>${esc(inp.name||"你")}的星盤</h1>${seg("natal")}</div>${lead?`<p class="lead">${lead.replace(/；$/,"。")}</p>`:""}<div class="big3">${ch.unk?"":card("asc","別人眼中的你")}${card("sun","核心的你")}${card("moon","內心的你")}</div>${w.length?`<div class="warn">${w.map(x=>`<p>${x}</p>`).join("")}</div>`:""}`;return}
   $("aSum").innerHTML=`<div class="sec" style="margin-top:0">${esc(inp.name||"你")} 的 重 點</div>
     ${lead?`<p class="lead">${lead.replace(/；$/,"。")}</p>`:""}
     <div class="big3">${ch.unk?"":card("asc","別人眼中的你")}${card("sun","核心的你")}${card("moon","內心的你")}</div>
@@ -1717,7 +1765,9 @@ const LEGEND=`<div class="legend">${lg("soft","","配合順暢")}${lg("hard","5 
 function drawWheel(){
   const L=Object.fromEntries(all().map(p=>[p.id,p.lon])),pts=all().map(p=>({...p,key:"盤"+p.id}));
   pts.forEach(p=>starTerm(p.key,p,""));
-  $("aWheel").innerHTML=`<div><div class="sec" style="margin-top:0">星 盤 圖</div>${wheel({base:ch.unk?0:ch.asc,cusps:ch.cusps,mc:ch.mc,pts,on:pick,label:"本命盤",asp:ch.aspects.map(a=>({...a,la:L[a.a],lb:L[a.b],ka:"星"+a.a,kb:"星"+a.b}))})}${LEGEND}
+  const w=wheel({base:ch.unk?0:ch.asc,cusps:ch.cusps,mc:ch.mc,pts,on:pick,label:"本命盤",asp:ch.aspects.map(a=>({...a,la:L[a.a],lb:L[a.b],ka:"星"+a.a,kb:"星"+a.b}))});
+  if(pc.matches){$("aWheel").innerHTML=`<div class="pw"><div>${w}${LEGEND}</div><div class="plist" role="group" aria-label="星體">${order().map(k=>{const p=pt(k);return `<button type="button" data-p="${k}"><b>${B[k].n}</b><span>${shift(k)?S[shift(k).from].n+"或"+S[shift(k).to].n:S[si(p.lon)].n}</span><small>${dm(p.lon)}</small><small>${p.house&&k!=="asc"?`第 ${p.house} 宮`:""}${p.retro?" 逆行":""}</small></button>`}).join("")}</div></div><div class="hint">點星盤上的星、星座、宮位數字或連線，右邊會顯示說明。也可以按鍵盤的 ← → 一顆一顆看。</div>`;return}
+  $("aWheel").innerHTML=`<div><div class="sec" style="margin-top:0">星 盤 圖</div>${w}${LEGEND}
     <div class="hint" style="text-align:center">點圖上的字、數字或連線，就會看到說明。${ch.unk?"":"左邊「升」是上升，數字是宮位。"}</div></div>`;
 }
 
@@ -1726,16 +1776,15 @@ const pairText=a=>{const p=DT.PAIR[a.a+"-"+a.b],t=ASP[a.t].t;return !p?aspText(a
 const WT={sun:5,moon:5,asc:4,mc:3,mercury:3,venus:3,mars:3,jupiter:2,saturn:2.5,nnode:1};
 const ranked=()=>ch.aspects.map(a=>({...a,w:(WT[a.a]||1)+(WT[a.b]||1)-a.orb*.6})).sort((x,y)=>y.w-x.w);
 
-function drawRead(){
+const order=()=>[...(ch.unk?[]:["asc"]),...PLAN,...(ch.unk?[]:["mc"]),...(set.nodes?["nnode","snode"]:[])];
+function starHTML(n=3){
   const p=pt(pick),b=B[pick],i=si(p.lon),s=S[i],sh=shift(pick);
   let say=T[pick]?T[pick][i]:b.yr?`${b.n}會在同一個星座停留${b.yr}，年紀相近的人大多一樣。你們這一代在「${b.th}」上，帶有${s.k}的特質。`
     :pick==="mc"?`工作上，別人容易覺得你${s.adj}；適合的方向是「${s.goal}」。`:`${b.w}，你的關鍵字是「${s.k}」。`;
   const h=p.house&&pick!=="asc"&&pick!=="mc"?`<h3>落在${tbtn("宮"+(p.house-1),`第 ${p.house} 宮`)}：${H[p.house-1][0]}</h3><p>${DT.HP[pick][p.house-1]}</p>`:"";
   const ex=(DT.FOR[pick]||[]).map(k=>`<h3>${DT.AREAN[k]}上的例子</h3><p>${DT.AREA[i][k]}</p>`).join("");
-  const rel=ranked().filter(a=>a.a===pick||a.b===pick).slice(0,3);
-  $("aRead").innerHTML=`<div class="sec" style="margin-top:0">逐 項 看</div>
-    <div class="chips" role="group" aria-label="選擇星體">${[...(ch.unk?[]:["asc"]),...PLAN,...(ch.unk?[]:["mc"]),...(set.nodes?["nnode","snode"]:[])].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k===pick}">${B[k].n.replace(/(天王|海王|冥王)星/,"$1")}</button>`).join("")}</div>
-    <div class="read" id="aCard"><h2>${b.n}・${sg(i)}</h2>
+  const rel=ranked().filter(a=>a.a===pick||a.b===pick).slice(0,n);
+  return `<h2>${b.n}・${sg(i)}</h2>
     <div class="meta">${dm(p.lon)}${p.house?`・第 ${p.house} 宮`:""}${p.retro?"・"+tbtn("逆行"):""}</div>
     ${sh?`<div class="warn" style="margin:0 0 10px"><p>這天 ${hm(sh.at)} 從${S[sh.from].n}換到${S[sh.to].n}，以下用中午的位置來看。</p></div>`:""}
     <p class="say">${say}</p>
@@ -1746,7 +1795,12 @@ function drawRead(){
     <h3>可以留意</h3><p>${s.care}。</p>
     ${p.retro?`<h3>逆行的意思</h3><p>在「${b.th}」上，你比較常反覆思考，或用自己的方式來做。這很常見，不是壞事。</p>`:""}
     ${rel.length?`<h3>和其他星的關係</h3><ul class="asp">${rel.map(aspRow).join("")}</ul>`:""}
-    <details class="why"><summary>為什麼這樣說</summary><ul><li>${b.n}在${s.n} ${dm(p.lon)}：${b.n}代表${b.w}，${s.n}的特質是${s.k}。</li>${h?`<li>第 ${p.house} 宮代表${H[p.house-1][1]}，所以重點會放在這裡。</li>`:""}${p.retro?`<li>你出生時${b.n}在逆行。</li>`:""}${rel.map(a=>`<li>${B[a.a].n}和${B[a.b].n}相距約 ${ASP[a.t].g} 度（差 ${a.orb.toFixed(1)} 度），是${ASP[a.t].n}。</li>`).join("")}</ul></details></div>`;
+    <details class="why"><summary>為什麼這樣說</summary><ul><li>${b.n}在${s.n} ${dm(p.lon)}：${b.n}代表${b.w}，${s.n}的特質是${s.k}。</li>${h?`<li>第 ${p.house} 宮代表${H[p.house-1][1]}，所以重點會放在這裡。</li>`:""}${p.retro?`<li>你出生時${b.n}在逆行。</li>`:""}${rel.map(a=>`<li>${B[a.a].n}和${B[a.b].n}相距約 ${ASP[a.t].g} 度（差 ${a.orb.toFixed(1)} 度），是${ASP[a.t].n}。</li>`).join("")}</ul></details>`;
+}
+function drawRead(){
+  $("aRead").innerHTML=`<div class="sec" style="margin-top:0">逐 項 看</div>
+    <div class="chips" role="group" aria-label="選擇星體">${order().map(k=>`<button type="button" data-p="${k}" aria-pressed="${k===pick}">${B[k].n.replace(/(天王|海王|冥王)星/,"$1")}</button>`).join("")}</div>
+    <div class="read" id="aCard">${starHTML()}</div>`;
 }
 function choose(id,scroll){
   if(!pt(id))return;pick=id;const y=$("aRead").getBoundingClientRect().top;drawRead();
@@ -1791,41 +1845,99 @@ function tabHTML(){
   const pa=patterns();
   return `<h3>${tbtn("元素")}</h3>${cnt("el",EL)}<h3 style="margin-top:20px">${tbtn("模式")}</h3>${cnt("md",MD)}<h3 style="margin-top:20px">特別的組合</h3>${pa.length?pa.map(([k,t])=>`<p style="margin-top:8px">${tbtn(k)}：${t}</p>`).join(""):"<p>沒有特別明顯的組合，力量比較平均。</p>"}<div class="hint">以太陽到冥王星共 10 顆計算。</div>`;
 }
-function drawMore(open){
+function parts(){
   const sel=(id,l,v)=>`<select id="${id}">${l.map(([a,t])=>`<option value="${a}" ${a===v?"selected":""}>${t}</option>`).join("")}</select>`;
-  $("aMore").innerHTML=`<div class="sec" style="margin-top:0">四 個 生 活 面 向</div>${lifeHTML()}
-  <div class="sec">詳 細 資 料</div>
-  <div class="tabs" id="aTabs" style="margin-top:0">${Object.entries(TABS).map(([k,t])=>`<button type="button" data-k="${k}" class="${k===tab?"on":""}" aria-pressed="${k===tab}">${t}</button>`).join("")}</div>
-  <div id="aTab">${tabHTML()}</div>
-  <details class="more" id="aSet" ${open?"open":""}><summary>星盤設定</summary>
-    <label class="f" for="sHouse">宮位算法</label>${sel("sHouse",[["placidus","普拉西德制（最常見）"],["whole","整宮制（一個星座一宮）"]],set.house)}
+  const tabs=`<div class="tabs" id="aTabs" style="margin-top:0">${Object.entries(TABS).map(([k,t])=>`<button type="button" data-k="${k}" class="${k===tab?"on":""}" aria-pressed="${k===tab}">${t}</button>`).join("")}</div>
+  <div id="aTab">${tabHTML()}</div>`;
+  const setc=`<label class="f" for="sHouse">宮位算法</label>${sel("sHouse",[["placidus","普拉西德制（最常見）"],["whole","整宮制（一個星座一宮）"]],set.house)}
     <div class="hint">${tbtn("普拉西德制")}　${tbtn("整宮制")}</div>
     <div class="fld"><label class="f" for="sOrb">相位範圍</label>${sel("sOrb",[["normal","一般"],["tight","嚴格（只看角度很接近的）"]],set.orb)}</div>
-    <label class="chk"><input type="checkbox" id="sNode" ${set.nodes?"checked":""}> 顯示${tbtn("南北交點")}</label></details>
-  <details class="gloss"><summary>星盤名詞小辭典</summary><dl>${[...D.map(([k])=>k),...Object.keys(B).map(k=>"星"+k),...S.map((_,i)=>"座"+i),...H.map((_,i)=>"宮"+i),...Object.keys(ASP).map(k=>"相"+k)].map(k=>`<dt>${TERM[k].n||k}</dt><dd>${TERM[k].d}</dd>`).join("")}</dl></details>
-  <details class="gloss" style="margin-top:10px"><summary>資料來源</summary><div class="srcs"><p>星體位置由程式計算。解讀文字是對照下列公開資料的共同說法後重新撰寫；多數看的是搜尋摘要，沒有逐頁讀完，也沒有經過占星師審訂。</p><ul>${DT.SRC.map(([n,l])=>`<li><a href="${l}" target="_blank" rel="noopener">${n}</a></li>`).join("")}</ul></div></details>
-  <div class="sec">存 起 來</div>
-  <button class="btn" type="button" id="aSave" style="width:100%">把這張星盤存在這台裝置</button>
-  <div class="hint">會存稱呼和出生資料。如果是共用的電腦或手機，建議不要存。</div>
-  <div class="sec">交 給 AI</div>
-  <div class="copyrow"><button class="btn pri" type="button" id="aCopy">複製星盤與提問</button><button class="btn" type="button" id="aView" aria-expanded="false">預覽</button></div>
+    <label class="chk"><input type="checkbox" id="sNode" ${set.nodes?"checked":""}> 顯示${tbtn("南北交點")}</label>`;
+  const gl=`<details class="gloss"><summary>星盤名詞小辭典</summary><dl>${[...D.map(([k])=>k),...Object.keys(B).map(k=>"星"+k),...S.map((_,i)=>"座"+i),...H.map((_,i)=>"宮"+i),...Object.keys(ASP).map(k=>"相"+k)].map(k=>`<dt>${TERM[k].n||k}</dt><dd>${TERM[k].d}</dd>`).join("")}</dl></details>
+  <details class="gloss" style="margin-top:10px"><summary>資料來源</summary><div class="srcs"><p>星體位置由程式計算。解讀文字是對照下列公開資料的共同說法後重新撰寫；多數看的是搜尋摘要，沒有逐頁讀完，也沒有經過占星師審訂。</p><ul>${DT.SRC.map(([n,l])=>`<li><a href="${l}" target="_blank" rel="noopener">${n}</a></li>`).join("")}</ul></div></details>`;
+  const sv=`<button class="btn" type="button" id="aSave" style="width:100%">把這張星盤存在這台裝置</button>
+  <div class="hint">會存稱呼和出生資料。如果是共用的電腦或手機，建議不要存。</div>`;
+  const aib=`<div class="copyrow"><button class="btn pri" type="button" id="aCopy">複製星盤與提問</button><button class="btn" type="button" id="aView" aria-expanded="false">預覽</button></div>
   <div class="hint">內容只有星體位置，不含稱呼、生日和出生地。</div><pre id="aText"></pre>`;
+  return {tabs,setc,gl,sv,aib};
+}
+function drawMore(open){
+  const {tabs,setc,gl,sv,aib}=parts();
+  $("aMore").innerHTML=`<div class="sec" style="margin-top:0">四 個 生 活 面 向</div>${lifeHTML()}
+  <div class="sec">詳 細 資 料</div>
+  ${tabs}
+  <details class="more" id="aSet" ${open?"open":""}><summary>星盤設定</summary>
+    ${setc}</details>
+  ${gl}
+  <div class="sec">存 起 來</div>
+  ${sv}
+  <div class="sec">交 給 AI</div>
+  ${aib}`;
   aiText=ai();$("aText").textContent=aiText;
 }
-$("aMore").addEventListener("click",async e=>{
+const moreClick=async e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.k){tab=b.dataset.k;$("aTab").innerHTML=tabHTML();document.querySelectorAll("#aTabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)})}
   if(b.id==="aView")b.setAttribute("aria-expanded",$("aText").classList.toggle("on"));
   if(b.id==="aSave")save();
   if(b.id==="aCopy"){try{await navigator.clipboard.writeText(aiText);toast("已複製，可直接貼給 AI")}
     catch(_){const t=$("aText");t.classList.add("on");const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("請長按選取的文字複製")}}
-});
-$("aMore").addEventListener("change",e=>{
+};
+["aMore","aRead"].forEach(i=>$(i).addEventListener("click",moreClick));
+const moreChange=e=>{
   const id=e.target.id;
   if(id==="sHouse")set.house=e.target.value;else if(id==="sOrb")set.orb=e.target.value;else if(id==="sNode")set.nodes=e.target.checked;else return;
   put("astro_set",set);ch=C.chart(inp,set);if(!pt(pick))pick="sun";
-  drawSum();drawWheel();drawRead();drawMore(true);$(id).focus({preventScroll:true});
-});
+  drawAll(true);$(id).focus({preventScroll:true});
+};
+["aMore","aRead"].forEach(i=>$(i).addEventListener("change",moreChange));
+// ---- 電腦版：左邊是星盤和星體清單，右邊固定放說明
+const SEG=[["natal","本命盤"],["now","現在"],["month","未來一個月"],["year","未來一年"]],PT=[["","細節"],["life","生活面向"],["data","詳細資料"],["save","存與設定"]];
+const seg=v=>`<div class="pseg" role="group" aria-label="看哪一段">${SEG.map(([k,t])=>`<button type="button" data-seg="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`;
+const tabBar=(l,v)=>`<div class="pt" role="group" aria-label="右邊要看什麼">${l.map(([k,t])=>`<button type="button" data-pane="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`;
+const starBtn=(k,t)=>`<button type="button" class="ev2 plain" data-p="${k}"><small>${B[k].n}・${S[si(pt(k).lon)].n}${pt(k).house&&k!=="asc"?`・第 ${pt(k).house} 宮`:""}</small>${t}</button>`;
+const oneLine=k=>{const i=si(pt(k).lon);return shift(k)?"出生那天換星座，要知道出生時間才能確定。":T[k]?T[k][i]:`在「${B[k].th}」上，帶有${S[i].k}的特質。`};
+function detail(){
+  if(foc.k==="s"){const i=foc.i,x=S[i],l=order().filter(k=>si(pt(k).lon)===i),h=ch.unk?[]:ch.cusps.flatMap((c,n)=>si(c)===i?[n]:[]);
+    return `<h2>${x.n}座</h2><p class="mut">星座・${x.k}</p><div class="txt"><p>${TERM["座"+i].d}</p><h3>優點</h3><p>${x.good}。</p><h3>可以留意</h3><p>${x.care}。</p>${h.length?`<h3>從這裡開始的宮位</h3><p>${h.map(n=>tbtn("宮"+n,`第 ${n+1} 宮（${H[n][0]}）`)).join("、")}</p>`:""}</div><h3 class="nx">你在這裡的星</h3>${l.length?`<div class="pl3">${l.map(k=>starBtn(k,oneLine(k))).join("")}</div>`:`<p class="mut">你的星盤沒有星在${x.n}，這很常見。</p>`}`}
+  if(foc.k==="h"){const n=foc.i,c=si(ch.cusps[n]),r=S[c].r,l=ch.pts.filter(p=>p.house===n+1&&(set.nodes||!/node/.test(p.id)));
+    return `<h2>第 ${n+1} 宮：${H[n][0]}</h2><p class="mut">宮位・代表${H[n][1]}</p><div class="txt"><p>這一宮從${sg(c)}開始，特質是${S[c].k}。守護星是${tbtn("星"+r,B[r].n)}，落在第 ${pt(r).house} 宮（${H[pt(r).house-1][0]}）。</p></div><h3 class="nx">在這一宮的星</h3>${l.length?`<div class="pl3">${l.map(p=>starBtn(p.id,DT.HP[p.id]?DT.HP[p.id][n]:oneLine(p.id))).join("")}</div>`:`<p class="mut">宮裡沒有星很正常，不代表那方面不好；可以看它的守護星在哪一宮。</p><div class="pl3">${starBtn(r,DT.HP[r]?DT.HP[r][pt(r).house-1]:oneLine(r))}</div>`}`}
+  if(foc.k==="a"){const a=ch.aspects.find(x=>x.t===foc.t&&x.a===foc.a&&x.b===foc.b);if(a){const k=ASP[a.t];
+    return `<h2>${B[a.a].n}和${B[a.b].n}${k.s}</h2><p class="mut">${tbtn("相"+a.t,k.n)}・差 ${a.orb.toFixed(1)} 度</p><div class="txt"><p>${pairText(a)}</p><p>${k.d}</p></div><h3 class="nx">這兩顆星</h3><div class="pl3">${[a.a,a.b].map(q=>starBtn(q,oneLine(q))).join("")}</div>`}}
+  const l=order(),i=l.indexOf(pick),nv=(d,t)=>`<button type="button" class="btn" data-st="${d}">${t}</button>`;
+  return `<div class="read" id="aCard">${starHTML(9)}</div><div class="pn">${nv(-1,"← "+B[l[(i+l.length-1)%l.length]].n)}${nv(1,B[l[(i+1)%l.length]].n+" →")}</div>`;
+}
+function drawPC(){$("aMore").innerHTML="";drawSum();drawWheel();paint()}
+function paint(top){
+  const {tabs,setc,gl,sv,aib}=pane==="data"||pane==="save"?parts():{};
+  const body=pane==="life"?`<h2>四個生活面向</h2><div>${lifeHTML()}</div>`:pane==="data"?`<h2>詳細資料</h2>${tabs}`
+    :pane==="save"?`<h2>存起來</h2><div class="zacts">${sv}<button class="btn" type="button" id="aEdit">修改這份出生資料</button></div>${savedHTML("存過的人")}<h2 class="nx">交給 AI</h2><div>${aib}</div><h2 class="nx">星盤設定</h2><div>${setc}</div><div>${gl}</div>`:detail();
+  $("aRead").innerHTML=`<div class="pD">${tabBar(PT,pane)}<div class="pb">${body}</div></div>`;
+  $("aRead").querySelectorAll("details.why").forEach(d=>{d.open=whyOpen;d.addEventListener("toggle",()=>whyOpen=d.open)});
+  const on=foc.k==="p"&&!pane?pick:"";
+  document.querySelectorAll("#aOut .pl").forEach(g=>g.classList.toggle("on",g.dataset.p===on));
+  document.querySelectorAll("#aOut .plist [data-p],#aOut .big3 [data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===on));
+  document.querySelectorAll("#aOut .sg,#aOut .hs").forEach(g=>g.classList.toggle("on",!pane&&(foc.k==="s"&&g.dataset.t==="座"+foc.i||foc.k==="h"&&g.dataset.t==="宮"+foc.i)));
+  if(top)$("aRead").firstChild.scrollTop=0;
+  if($("aText")){aiText=ai();$("aText").textContent=aiText}
+}
+const see=id=>{pick=id;foc={k:"p"};pane="";paint(true)};
+function step(d){if(!ch||$("aOut").hidden)return false;const l=order(),i=l.indexOf(pick);see(l[(i+d+l.length)%l.length]);return $("aWheel").querySelector(`.plist [data-p="${pick}"]`)}
+// 先攔下星盤圖上的點擊，讓說明出現在右邊，不跳小視窗
+$("aOut").addEventListener("click",e=>{
+  if(!pc.matches||!ch)return;const g=e.target.closest("svg [data-t]"),b=e.target.closest("button"),back=q=>{const x=$("aOut").querySelector(q);if(x)x.focus({preventScroll:true})};
+  if(g){e.stopPropagation();AU.tipOff();const t=g.dataset.t;
+    if(g.dataset.p)see(g.dataset.p);
+    else{pane="";if(t[0]==="座")foc={k:"s",i:+t.slice(1)};else if(t[0]==="宮")foc={k:"h",i:+t.slice(1)};else{const [x,a,b2]=t.split("|");foc={k:"a",t:x.slice(1),a:a.slice(1),b:b2.slice(1)}}paint(true)}
+    return}
+  if(!b||b.dataset.t)return;const D=b.dataset;
+  if(D.p){e.stopPropagation();AU.tipOff();const from=b.closest("#aWheel")?"#aWheel .plist":b.closest("#aSum")?"#aSum":"#aRead";see(D.p);back(from==="#aRead"?'[data-pane=""]':`${from} [data-p="${D.p}"]`)}
+  else if(D.pane!==undefined){pane=D.pane;paint(true);back(`[data-pane="${pane}"]`)}
+  else if(D.st){step(+D.st);back(`[data-st="${D.st}"]`)}
+  else if(b.id==="aEdit"){writeForm(inp);AU.newNatal(true)}
+},true);
+$("app-astro").addEventListener("click",e=>{const b=e.target.closest("[data-seg]");if(b)AU.goSeg(b.dataset.seg)});
+pc.addEventListener("change",()=>{if(ch)drawAll()});
 function ai(){
   const l=all().map(p=>`・${B[p.id].n}：${S[si(p.lon)].n}座 ${dm(p.lon)}${p.house&&p.id!=="asc"?`，第 ${p.house} 宮`:""}${p.retro?"，逆行":""}`);
   return [`【西方占星 本命盤】`,`黃道：回歸黃道；宮位制：${ch.unk?"無（不知道出生時間）":ch.house==="whole"?"整宮制":"普拉西德制"}`,...(ch.unk?["出生時間不明：以當天中午計算，月亮度數可能有約 7 度誤差，請不要解讀上升與宮位。",...ch.shifts.map(x=>`注意：${B[x.id].n}當天由${S[x.from].n}換到${S[x.to].n}，無法確定是哪一個。`)]:[]),``,`星體位置：`,...l,
@@ -1857,14 +1969,19 @@ function setMe(r){
 // 幫存過的人補上資料（例如紫微十年要用的排法）；沒存過就回傳 false
 function patch(r,add){const i=AH.findIndex(x=>same(x,r));if(i<0)return false;const l=AH.map((x,k)=>k===i?{...x,...add}:x);if(!put("astro_hist",l))return false;AH=l;drawSaved();return true}
 function drawSaved(){
-  $("aSaved").innerHTML=AH.length?`<div class="sec">存 過 的 星 盤</div>`+AH.map((r,i)=>`<div class="asave"><button type="button" class="open" data-i="${i}">${r.me?"★ ":""}${esc(r.name||"未命名")}<small>${+r.y}/${+r.m}/${+r.d}${r.unk?"":` ${+r.h}:${pad(+r.mi)}`}</small></button><button type="button" class="btn" data-del="${i}" aria-label="刪除${esc(r.name||"未命名")}">刪除</button></div>`).join(""):"";
+  $("aSaved").innerHTML=savedHTML();
+  if(pc.matches&&pane==="save"&&ch)paint();
   document.dispatchEvent(new Event("people"));
 }
-$("aSaved").onclick=e=>{const o=e.target.closest(".open"),d=e.target.closest("[data-del]");
+function savedHTML(t){
+  return AH.length?(t?`<h2 class="nx">${t}</h2><div>`:`<div class="sec">存 過 的 星 盤</div>`)+AH.map((r,i)=>`<div class="asave"><button type="button" class="open" data-i="${i}">${r.me?"★ ":""}${esc(r.name||"未命名")}<small>${+r.y}/${+r.m}/${+r.d}${r.unk?"":` ${+r.h}:${pad(+r.mi)}`}</small></button><button type="button" class="btn" data-del="${i}" aria-label="刪除${esc(r.name||"未命名")}">刪除</button></div>`).join("")+(t?"</div>":""):"";
+}
+const savedClick=e=>{const o=e.target.closest(".open"),d=e.target.closest("[data-del]");
   if(o){const r={...AH[o.dataset.i]};writeForm(r);show(r)}
   if(d){if(d.dataset.sure){AH.splice(+d.dataset.del,1);put("astro_hist",AH);drawSaved()}else{d.dataset.sure=1;d.textContent="確定刪除？"}}};
+$("aSaved").onclick=savedClick;$("aRead").addEventListener("click",savedClick);
 drawSaved();
-window.AU={setMode,store,setMe,patch,B,S,H,ASP,C,set,dm,si,wheel,starTerm,LEGEND,tbtn,sg,lg,load,put,aspText,get inp(){return inp},get saved(){return AH},same,reload(){readAH();drawSaved()},openSky(){},pickNatal(r){writeForm(r);show({...r},true)},openNatal(){}};
+window.AU={seg,tabBar,step:null,natalStep:step,done,tipOff(){},goSeg(){},newNatal(keep){if(!keep){$("aForm").reset();$("aForm").dispatchEvent(new Event("input"))}done(false);scrollTo(0,0);$("aName").focus({preventScroll:true})},setMode,store,setMe,patch,B,S,H,ASP,C,set,dm,si,wheel,starTerm,LEGEND,tbtn,sg,lg,load,put,aspText,get inp(){return inp},get saved(){return AH},same,reload(){readAH();drawSaved()},openSky(){},pickNatal(r){writeForm(r);show({...r},true)},openNatal(){}};
 })();
 
 </script>
@@ -2034,6 +2151,8 @@ return {Z,IN,RX,ECL,SLOWP,TR,TX,TS,NP,NWH,FLH,PH,D};
 (()=>{
 const {B,S,H,ASP,C,set,dm,si,wheel,starTerm,LEGEND,sg}=AU,K=SkyCore,{Z,IN,RX,ECL,SLOWP,TR,TX,TS,NP,NWH,FLH,PH,D}=SK,DAY=K.DAY;
 D.forEach(([k,d])=>TERM[k]={d});
+const wide=matchMedia("(min-width:1000px)");
+let M=null,sel=null,pane="",whyOpen=true; // 電腦版：這一頁的材料、選到哪一項、右邊的頁籤
 let who=null,tab="now",base=null,pc=null,ai="";
 
 // ---- 日期（用這台裝置的時區）
@@ -2101,7 +2220,7 @@ const eHTML=(e,p)=>`<li class="ev i${imp(e)>=4?1:0}"><div class="d">${when(e)}</
 
 // ---- 現在
 const skyPair=a=>`「${TR[a.a].n}」和「${TR[a.b].n}」${ {soft:"互相配合，這幾天相關的事比較順。",hard:"互相拉扯，這幾天容易卡住，多留一點時間。",mix:"合在一起，這幾天特別明顯。"}[ASP[a.t].t]}`;
-function vNow(){
+function vNow(W){
   const n=Date.now(),d=new Date(Math.round(n/6e4)*6e4),p=person();
   const c=C.chart({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),tz:"UTC+0",dst:"no",lat:0,lon:0},{orb:"normal",house:"whole"});
   const sky=c.pts.map(q=>({...q,house:p?houseAt(p,q.lon):0})),L=Object.fromEntries(sky.map(q=>[q.id,q.lon]));
@@ -2115,27 +2234,35 @@ function vNow(){
   else w=wheel({pts:sky.map(q=>({...q,key:"天"+q.id})),label:"現在的天空",asp:c.aspects.filter(a=>a.a in L&&a.b in L).map(a=>({...a,la:L[a.a],lb:L[a.b],ka:"天"+a.a,kb:"天"+a.b}))});
   const mh=p?houseAt(p,L.moon):0;
   ai=[`【現在的盤勢】${d.toLocaleString("zh-TW")}`,...sky.map(q=>`・${B[q.id].n}：${S[si(q.lon)].n} ${dm(q.lon)}${q.retro?"，逆行":""}${q.house?`，走在本命第 ${q.house} 宮`:""}`),`月相：${ph[0]}`,...aiMine(p,l)];
+  const moonB=`<div class="life"><h3>月亮：${ph[0]}，在${sg(ms)}</h3><p>${ph[1]}${fd(nx.t)} ${hm(nx.t)} 會走進${S[nx.sign].n}，心情的重點也會跟著換。</p>${mh?`<p class="me"><b>對${nm()}</b>月亮正走過你的${tbtn("宮"+(mh-1),`第 ${mh} 宮`)}，今天容易注意到${H[mh-1][1]}。</p>`:""}</div>`;
+  const rxB=`${rx.length?`<div class="life"><h3>正在${tbtn("逆行")}：${rx.map(q=>B[q.id].n).join("、")}</h3>${rx.map(q=>`<p><b>${B[q.id].n}</b>：${RX[q.id].w}</p>`).join("")}</div>`:`<div class="life"><h3>目前沒有行星逆行</h3><p>事情比較容易往前走。</p></div>`}`;
+  const posB=`<table class="atab"><thead><tr><th>星體</th><th>星座</th><th>度數</th>${p&&!p.ch.unk?"<th>你的宮位</th>":""}</tr></thead><tbody>${sky.map(q=>`<tr><td>${tbtn("星"+q.id,B[q.id].n)}</td><td>${sg(si(q.lon))}</td><td>${dm(q.lon)}${q.retro?`<br>${tbtn("逆行")}`:""}</td>${q.house?`<td>${tbtn("宮"+(q.house-1),`${q.house} ${H[q.house-1][0]}`)}</td>`:""}</tr>`).join("")}</tbody></table>`;
+  const asB=`${as.length?`<ul class="asp">${as.map(a=>`<li class="${ASP[a.t].t}"><b>${B[a.a].n}和${B[a.b].n}${ASP[a.t].s}</b> <small>${tbtn("相"+a.t,ASP[a.t].n)}・差 ${a.orb.toFixed(1)} 度</small><p>${skyPair(a)}</p></li>`).join("")}</ul>`:"<p>目前沒有特別緊密的角度。</p>"}`;
+  const lead=`${Z[si(L.sun)].sun}今天月亮在${S[ms].n}，${Z[ms].day}`;
+  if(W)return {p,l,w,lead,moonB,rxB,posB,asB,sky,as,L,d,moon:`月亮在${S[ms].n}・${ph[0]}`};
   return `<div class="agrid" style="margin-top:0"><section class="k1"><div class="sec" style="margin-top:8px">此 刻 重 點</div>
-   <p class="lead">${Z[si(L.sun)].sun}今天月亮在${S[ms].n}，${Z[ms].day}</p>
+   <p class="lead">${lead}</p>
    <div class="warn"><p>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${hm(d)} 的天空。<button type="button" class="t" id="kRe">更新到現在</button></p></div>
-   <div class="life"><h3>月亮：${ph[0]}，在${sg(ms)}</h3><p>${ph[1]}${fd(nx.t)} ${hm(nx.t)} 會走進${S[nx.sign].n}，心情的重點也會跟著換。</p>${mh?`<p class="me"><b>對${nm()}</b>月亮正走過你的${tbtn("宮"+(mh-1),`第 ${mh} 宮`)}，今天容易注意到${H[mh-1][1]}。</p>`:""}</div>
-   ${rx.length?`<div class="life"><h3>正在${tbtn("逆行")}：${rx.map(q=>B[q.id].n).join("、")}</h3>${rx.map(q=>`<p><b>${B[q.id].n}</b>：${RX[q.id].w}</p>`).join("")}</div>`:`<div class="life"><h3>目前沒有行星逆行</h3><p>事情比較容易往前走。</p></div>`}</section>
+   ${moonB}
+   ${rxB}</section>
   <section class="k2"><div class="sec" style="margin-top:8px">${p?"雙 圈 星 盤":"現 在 的 天 空"}</div>${w}${LEGEND}<div class="hint" style="text-align:center">${p?"內圈（深色）是出生時的星，外圈（藍色）是現在天上的星。連線表示兩者正在互相影響。":"這是大環境的星盤，所以沒有宮位。選一個人就能看對比。"}</div></section>
   <section class="k3">${p?`<div class="sec" style="margin-top:0">現 在 對 ${nm()} 的 影 響</div>${unkNote(p)}${cards(l,p,5)}`:invite()}
-   <div class="sec">星 體 位 置</div><table class="atab"><thead><tr><th>星體</th><th>星座</th><th>度數</th>${p&&!p.ch.unk?"<th>你的宮位</th>":""}</tr></thead><tbody>${sky.map(q=>`<tr><td>${tbtn("星"+q.id,B[q.id].n)}</td><td>${sg(si(q.lon))}</td><td>${dm(q.lon)}${q.retro?`<br>${tbtn("逆行")}`:""}</td>${q.house?`<td>${tbtn("宮"+(q.house-1),`${q.house} ${H[q.house-1][0]}`)}</td>`:""}</tr>`).join("")}</tbody></table>
-   <div class="sec">星 與 星 的 關 係（大 環 境）</div>${as.length?`<ul class="asp">${as.map(a=>`<li class="${ASP[a.t].t}"><b>${B[a.a].n}和${B[a.b].n}${ASP[a.t].s}</b> <small>${tbtn("相"+a.t,ASP[a.t].n)}・差 ${a.orb.toFixed(1)} 度</small><p>${skyPair(a)}</p></li>`).join("")}</ul>`:"<p>目前沒有特別緊密的角度。</p>"}${aiBox()}</section></div>`;
+   <div class="sec">星 體 位 置</div>${posB}
+   <div class="sec">星 與 星 的 關 係（大 環 境）</div>${asB}${aiBox()}</section></div>`;
 }
 const invite=()=>`<div class="side">選一個存過的人，或按「新增一個人的生日」，就會多出「對你的影響」。</div>`;
 
 // ---- 一個月
 const rxIn=(a,b)=>base.rx.filter(r=>r.e>a&&r.s<b);
-function vMonth(){
+function vMonth(W){
   const {now,ev}=base,end=now+30*DAY,p=person(),l=ev.filter(e=>e.t<end),s0=si(C.lonOf("sun",now)),sw=l.find(e=>e.k==="in"&&e.id==="sun"),mo=l.filter(e=>e.k==="new"||e.k==="full"),st=l.filter(e=>e.k==="st");
   const top=[...l].sort((a,b)=>imp(b)-imp(a)||a.t-b.t).slice(0,4).sort((a,b)=>a.t-b.t);
   const h=p?hits(p,now,end,K.MOVERS):[];
   ai=[`【未來一個月的盤勢】${fd(now)} 到 ${fd(end)}`,...l.map(e=>`・${fd(e.t)} ${eTitle(e)}`),...aiMine(p,h)];
+  const lead=`${Z[s0].sun}${sw?`${fd(sw.t)} 太陽進入${S[sw.sign].n}後，${Z[sw.sign].sun}`:""}${st.length?`其中 ${st.map(e=>`${fd(e.t)} ${eTitle(e)}`).join("、")}，步調會有變化。`:""}`;
+  if(W)return {p,l:h,ev:l,top,lead,now,end};
   return `<div class="anarrow"><div class="sec" style="margin-top:8px">${fd(now)} 到 ${fd(end)} 的 重 點</div>
-   <p class="lead">${Z[s0].sun}${sw?`${fd(sw.t)} 太陽進入${S[sw.sign].n}後，${Z[sw.sign].sun}`:""}${st.length?`其中 ${st.map(e=>`${fd(e.t)} ${eTitle(e)}`).join("、")}，步調會有變化。`:""}</p>
+   <p class="lead">${lead}</p>
    <div class="life"><h3>先記這幾天</h3><ul class="days">${top.map(e=>`<li><b>${fd(e.t,1)}</b> ${eTitle(e)}</li>`).join("")}</ul></div>
    <div class="sec">對 ${p?nm():"你"} 的 影 響</div>${p?unkNote(p)+(h.length?`<p class="lead2">最明顯的是「${NP[h[0].to]}」。${words(h[0])}</p>`:"")+cards(h,p,5):invite()}
    <div class="sec">日 期 表</div><ul class="evs">${l.map(e=>eHTML(e,p)).join("")}</ul>
@@ -2143,14 +2270,15 @@ function vMonth(){
 }
 
 // ---- 一年
-function timeline(l){
-  const a=base.now,W=366*DAY,x=t=>Math.min(100,Math.max(0,(t-a)/W*100)),m=[];
+function timeline(l,W=366*DAY,on=-1){
+  const a=base.now,x=t=>Math.min(100,Math.max(0,(t-a)/W*100)),m=[];
   for(let d=new Date(a),i=1;i<=12;i++){const t=+new Date(d.getFullYear(),d.getMonth()+i,1);m.push([x(t),new Date(t).getMonth()+1])}
-  return `<div class="tl"><div class="tlh"><span></span><div>${m.map(([p,n],i)=>`<i style="left:${p.toFixed(1)}%">${i%2?"":n+"月"}</i>`).join("")}</div></div>
-  ${l.map((r,i)=>`<button type="button" data-go="${i}" aria-label="${title(r)}，看說明"><span>${B[r.id].n.replace("星","")}${VERB[r.asp]}${B[r.to].n}</span><div>${m.map(([p])=>`<i class="g" style="left:${p.toFixed(1)}%"></i>`).join("")}${r.spans.map(s=>{const u=x(s.s??a),v=x(s.e??a+W);return `<b class="${ASP[r.asp].t}" style="left:${u.toFixed(1)}%;width:${Math.max(1.2,v-u).toFixed(1)}%"></b>`}).join("")}${r.hits.filter(h=>h>=a&&h<=a+W).map(h=>`<u style="left:${x(h).toFixed(1)}%"></u>`).join("")}</div></button>`).join("")}</div>
+  const wk=W<99*DAY;if(wk){m.length=0;for(let d=new Date(a),i=1;i<=30;i++){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(t.getDay()===0&&x(+t)<96)m.push([x(+t),`${t.getMonth()+1}/${t.getDate()}`])}}
+  return `<div class="tl"><div class="tlh"><span></span><div>${m.map(([p,n],i)=>`<i style="left:${p.toFixed(1)}%">${wk?n:i%2?"":n+"月"}</i>`).join("")}</div></div>
+  ${l.map((r,i)=>`<button type="button" data-go="${i}"${on<-1||on>-1?` aria-pressed="${i===on}"`:""} aria-label="${title(r)}，看說明"><span>${B[r.id].n.replace("星","")}${VERB[r.asp]}${B[r.to].n}</span><div>${m.map(([p])=>`<i class="g" style="left:${p.toFixed(1)}%"></i>`).join("")}${r.spans.map(s=>{const u=x(s.s??a),v=x(s.e??a+W);return `<b class="${ASP[r.asp].t}" style="left:${u.toFixed(1)}%;width:${Math.max(1.2,v-u).toFixed(1)}%"></b>`}).join("")}${r.hits.filter(h=>h>=a&&h<=a+W).map(h=>`<u style="left:${x(h).toFixed(1)}%"></u>`).join("")}</div></button>`).join("")}</div>
   <div class="legend">${AU.lg("soft","","比較順")}${AU.lg("hard","5 3","需要調整")}${AU.lg("mix","1.5 2.5","特別明顯")}<span>│ 最明顯的日子</span></div>`;
 }
-function vYear(){
+function vYear(W){
   const {now,ev,rx,T}=base,end=now+366*DAY,p=person(),h=p?hits(p,now,end,K.SLOW):[],ec=ev.filter(e=>e.ecl);
   const slow=K.SLOW.map(id=>{const s=si(C.lonOf(id,now)),mv=ev.filter(e=>e.k==="in"&&e.id===id),hs=p&&!p.ch.unk?[...new Set(Array.from({length:62},(_,i)=>houseAt(p,C.lonOf(id,now+i*6*DAY))))]:[];
     return `<div class="life"><h3>${B[id].n}：${S[s].n}${mv.map(e=>` → ${S[e.sign].n}（${fd(e.t)}）`).join("")}</h3><p>${SLOWP[id]}的主題，會放在「${Z[s].a}」${mv.length?`，後來轉到「${Z[mv[mv.length-1].sign].a}」`:""}。</p>${hs.length?`<p class="me"><b>對${nm()}</b>這一年走過你的${hs.map(k=>tbtn("宮"+(k-1),`第 ${k} 宮`)+`（${H[k-1][0]}）`).join("、")}。${TR[id].do}，會比較有收穫。</p>`:""}<small>依據：${IN[id]}</small></div>`}).join("");
@@ -2164,18 +2292,24 @@ function vYear(){
   const top3=(k,f)=>ms.length?mon.filter(m=>mood(m)===k).sort((a,b)=>f(b)-f(a)).slice(0,3).sort((a,b)=>a.a-b.a).map(m=>{const d=new Date(m.a);return (d.getFullYear()>nowY()&&d.getMonth()===new Date(now).getMonth()?"明年 ":"")+(d.getMonth()+1)+" 月"}):[],best=top3("比較順",m=>m.so-m.ha),busy=top3("需要調整的事較多",m=>m.ha-m.so);
   const big=ev.filter(e=>e.k==="in"&&e.id==="jupiter")[0],mr=rx.filter(r=>r.id==="mercury"),yj=si(C.lonOf("jupiter",now)),ys=si(C.lonOf("saturn",now));
   ai=[`【未來一年的盤勢】${fd(now)} 到 ${fd(end)}`,...ev.filter(e=>imp(e)>=3).map(e=>`・${fd(e.t)} ${eTitle(e)}`),`逆行：${rx.map(r=>`${B[r.id].n} ${fd(r.s)}–${fd(r.e)}`).join("；")}`,...aiMine(p,h)];
+  const lead=`這一年，機會比較多的領域是「${Z[yj].a}」${big?`，${fd(big.t)} 後轉到「${Z[big.sign].a}」`:""}；需要認真打基礎的是「${Z[ys].a}」。水星逆行 ${mr.length} 次，日食和月食共 ${ec.length} 次。`;
+  const rxT=`<table class="atab"><thead><tr><th>星體</th><th>期間</th><th>重點</th></tr></thead><tbody>${rx.map(r=>`<tr><td>${tbtn("星"+r.id,B[r.id].n)}</td><td>${fd(r.s)}<br>到 ${fd(r.e)}<br><small style="color:var(--mute)">${S[si(r.s1)].n}${si(r.s1)!==si(r.e1)?" → "+S[si(r.e1)].n:""}</small></td><td>${RX[r.id].w}</td></tr>`).join("")}</tbody></table>`;
+  const ecT=`${ec.length?`<ul class="evs">${ec.map(e=>eHTML(e,p)).join("")}</ul>`:"<p>這一年沒有日食或月食。</p>"}`;
+  const ySay=h.length?`<p class="lead2">這一年最明顯的是「${NP[h[0].to]}」。${words(h[0])}${best.length?`比較順的月份：${best.join("、")}。`:""}${busy.length?`需要多留餘裕的月份：${busy.join("、")}。`:""}</p>`:"";
+  if(W)return {p,l:h,mon,mood,lead,slow,rxT,ecT,ySay,now,end,scored:ms.length>0};
   return `<div class="anarrow"><div class="sec" style="margin-top:8px">${fd(now)} 到 ${fd(end)} 的 主 題</div>
-   <p class="lead">這一年，機會比較多的領域是「${Z[yj].a}」${big?`，${fd(big.t)} 後轉到「${Z[big.sign].a}」`:""}；需要認真打基礎的是「${Z[ys].a}」。水星逆行 ${mr.length} 次，日食和月食共 ${ec.length} 次。</p>
-   <div class="sec">對 ${p?nm():"你"} 的 影 響</div>${p?unkNote(p)+(h.length?`<p class="lead2">這一年最明顯的是「${NP[h[0].to]}」。${words(h[0])}${best.length?`比較順的月份：${best.join("、")}。`:""}${busy.length?`需要多留餘裕的月份：${busy.join("、")}。`:""}</p>${timeline(h.slice(0,10))}<div class="hint">點任一條可以看說明。</div>`:"")+cards(h,p,5):invite()}
+   <p class="lead">${lead}</p>
+   <div class="sec">對 ${p?nm():"你"} 的 影 響</div>${p?unkNote(p)+(h.length?`${ySay}${timeline(h.slice(0,10))}<div class="hint">點任一條可以看說明。</div>`:"")+cards(h,p,5):invite()}
    <div class="sec">年 度 主 題</div>${slow}
    <div class="sec">逐 月 摘 要</div>${mon.map((m,i)=>{const d=new Date(m.a),t=[...m.l].sort((a,b)=>imp(b)-imp(a)).slice(0,3).sort((a,b)=>a.t-b.t);return `<details class="mon" ${i?"":"open"}><summary><b>${d.getFullYear()} 年 ${d.getMonth()+1} 月</b>${p&&ms.length?`<em>${mood(m)}</em>`:""}<span>${t.map(eTitle).join("、")||"沒有重要變化"}</span></summary><ul class="evs">${m.l.map(e=>eHTML(e,p)).join("")}</ul></details>`}).join("")}
-   <div class="sec">逆 行 期 間</div><table class="atab"><thead><tr><th>星體</th><th>期間</th><th>重點</th></tr></thead><tbody>${rx.map(r=>`<tr><td>${tbtn("星"+r.id,B[r.id].n)}</td><td>${fd(r.s)}<br>到 ${fd(r.e)}<br><small style="color:var(--mute)">${S[si(r.s1)].n}${si(r.s1)!==si(r.e1)?" → "+S[si(r.e1)].n:""}</small></td><td>${RX[r.id].w}</td></tr>`).join("")}</tbody></table>
-   <div class="sec">日 食 和 月 食</div>${ec.length?`<ul class="evs">${ec.map(e=>eHTML(e,p)).join("")}</ul>`:"<p>這一年沒有日食或月食。</p>"}<div class="hint">這裡看的是占星上的意義，不代表在你的所在地看得到。${tbtn("日食")}　${tbtn("月食")}</div>${aiBox()}</div>`;
+   <div class="sec">逆 行 期 間</div>${rxT}
+   <div class="sec">日 食 和 月 食</div>${ecT}<div class="hint">這裡看的是占星上的意義，不代表在你的所在地看得到。${tbtn("日食")}　${tbtn("月食")}</div>${aiBox()}</div>`;
 }
 
 // ---- 交給 AI
 function aiMine(p,l){return p?[``,`【本命星體】${p.ch.unk?"（出生時間不明，沒有月亮、上升、天頂與宮位）":""}`,...p.pts.map(q=>`・${B[q.id].n}：${S[si(q.lon)].n} ${dm(q.lon)}`),``,`【天上的星碰到本命星】`,...l.slice(0,12).map(r=>`・行運${B[r.id].n} ${ASP[r.asp].n} 本命${B[r.to].n}：${r.spans.map(s=>`${span(s)}${peak(s)?`（最明顯 ${peak(s)}）`:""}`).join("；")}`)]:[]}
-const aiBox=()=>`<div class="sec">交 給 AI</div><div class="copyrow"><button class="btn pri" type="button" id="kCopy">複製盤勢與提問</button><button class="btn" type="button" id="kView" aria-expanded="false">預覽</button></div><div class="hint">不含稱呼、生日和出生地。</div><pre id="kText"></pre>`;
+const aiBox=()=>`<div class="sec">交 給 AI</div>${aiIn()}`;
+const aiIn=()=>`<div class="copyrow"><button class="btn pri" type="button" id="kCopy">複製盤勢與提問</button><button class="btn" type="button" id="kView" aria-expanded="false">預覽</button></div><div class="hint">不含稱呼、生日和出生地。</div><pre id="kText"></pre>`;
 const ask=()=>ai.concat("",`請用淺白的繁體中文說明這段時間的盤勢${who?"，並說明對本命盤主人的影響":""}：1) 整體重點 2) 感情、工作、金錢、人際各要注意什麼 3) 重要日期和可以怎麼準備。遇到術語請順便解釋。請寫成傾向而不是必然，並說明占星屬於傳統文化參考。`).join("\n");
 
 // ---- 操作
@@ -2187,12 +2321,12 @@ function whoList(){
 let job=0;
 function draw(){
   whoList();document.querySelectorAll("#kTabs button").forEach(b=>{const o=b.dataset.k===tab;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
-  const run=()=>{data();$("kOut").innerHTML={now:vNow,month:vMonth,year:vYear}[tab]();$("kText").textContent=ask()};
+  const run=()=>{data();if(wide.matches){drawPC();return}$("kOut").classList.remove("pc");$("kOut").innerHTML={now:vNow,month:vMonth,year:vYear}[tab]();$("kText").textContent=ask()};
   const id=++job;
   if(base&&Date.now()-base.now<36e5)run();else{$("kOut").innerHTML=`<p class="side anarrow">正在計算未來一年的星體位置…</p>`;setTimeout(()=>{if(id===job)run()},30)}
 }
 function sub(s){
-  const k=s==="sky";$("natal").hidden=k;$("sky").hidden=!k;
+  const k=s==="sky";$("natal").hidden=k;$("sky").hidden=!k;$("app-astro").classList.toggle("insky",k);
   document.querySelectorAll("#aSub button").forEach(b=>{const o=b.dataset.s===s;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
   if(k)draw();
 }
@@ -2201,11 +2335,92 @@ function fresh(){ // 剛看過的星盤優先，其次是最近存的；刪掉�
   if(who&&!(AU.inp&&AU.same(who,AU.inp))&&!AU.saved.some(r=>AU.same(r,who))){who=null;picked=false}
   if(!picked)who=AU.inp||AU.saved.find(r=>r.me)||AU.saved[0]||null;
 }
-AU.openSky=(i,t)=>{if(t)tab=t;who={...i};picked=true;document.dispatchEvent(new CustomEvent("who",{detail:who}));sub("sky");$("aSub").scrollIntoView({block:"start"})};
+AU.goSeg=k=>{if(k==="natal"){sub("natal");if(who&&!(AU.inp&&AU.same(who,AU.inp)))AU.pickNatal(who);else if(!AU.inp)AU.done(false)}else{if(!$("sky").hidden)tab=k;else{fresh();tab=k}if(AU.inp&&$("sky").hidden){who={...AU.inp};picked=true}sel=null;sub("sky")}scrollTo(0,0);const b=$("app-astro").querySelector(`:is(#natal,#sky):not([hidden]) [data-seg="${k}"]`);if(b)b.focus({preventScroll:true})};
+AU.openSky=(i,t)=>{sel=null;if(t)tab=t;who={...i};picked=true;document.dispatchEvent(new CustomEvent("who",{detail:who}));sub("sky");if(wide.matches)scrollTo(0,0);else $("aSub").scrollIntoView({block:"start"})};
 $("aSub").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="sky")fresh();sub(b.dataset.s)};
 $("kTabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.k;draw()}};
 $("kWho").onchange=e=>{const v=e.target.value;picked=true;if(v!=="cur")who=v===""?null:{...AU.saved[+v]};draw()};
 $("kAdd").onclick=()=>{picked=false;sub("natal");$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aName").focus()};
+// ---- 電腦版：左邊看盤或月曆，右邊固定放說明
+const TB={now:[["","細節"],["env","天空資料"],["ai","問 AI"]],month:[["","細節"],["env","先記這幾天"],["ai","問 AI"]],year:[["","細節"],["env","年度主題"],["rx","逆行與食"],["ai","問 AI"]]};
+const eq=(a,b)=>a&&b&&a.k===b.k&&a.i===b.i;
+function drawPC(){
+  M={now:vNow,month:vMonth,year:vYear}[tab](true);M.l=M.l.slice(0,15);if(!TB[tab].some(t=>t[0]===pane))pane="";
+  // 可以一項一項看的清單
+  M.seq=tab==="now"?[{k:"top"},...(M.p?M.l.map((_,i)=>({k:"r",i})):M.as.map((_,i)=>({k:"as",i})))]:tab==="month"?[...M.ev.map((_,i)=>({k:"e",i})),...M.l.map((_,i)=>({k:"r",i}))]:[...M.mon.map((_,i)=>({k:"m",i})),...M.l.map((_,i)=>({k:"r",i}))];
+  if(!sel||!M.seq.some(x=>eq(x,sel))&&!["o","n","s","h"].includes(sel.k))sel=tab==="year"&&M.l.length?{k:"r",i:0}:M.seq[0]||null;
+  $("kOut").classList.add("pc");
+  $("kOut").innerHTML=`<div class="pM"><div class="ph"><h1>${M.p?nm()+"的盤勢":"大環境的盤勢"}</h1>${AU.seg(tab)}</div><p class="lead">${M.lead}</p>${M.p?unkNote(M.p):""}<div id="kMain"></div></div><aside class="pD" id="kDet" aria-label="細節"></aside>`;
+  paint();
+}
+const span1=r=>{const s=r.spans.find(q=>q.hits.length)||r.spans[0];return peak(s)?`最明顯 ${peak(s)}`:span(s)};
+const kind=r=>({soft:"比較順",hard:"需要調整",mix:"特別明顯"})[ASP[r.asp].t];
+const at=x=>`data-sel="${x.k}${x.i===undefined?"":":"+x.i}" aria-pressed="${!pane&&eq(sel,x)}"`;
+const head=t=>`<div class="pch"><h2>${t}</h2><span class="nv">${who?`<button type="button" class="btn" data-cmp="">只看大環境</button>`:AU.inp||AU.saved.length?`<button type="button" class="btn" data-cmp="1">和我的星盤對比</button>`:""}</span></div>`;
+const tline=W=>M.p?M.l.length?timeline(M.l.slice(0,10),W,!pane&&sel&&sel.k==="r"?sel.i:-2)+(M.l.length>10?`<div class="plist two">${M.l.slice(10).map((r,i)=>`<button type="button" ${at({k:"r",i:i+10})}><b>${title(r)}</b><span>${kind(r)}</span></button>`).join("")}</div>`:""):`<p class="side">這段時間沒有特別明顯的影響，步調比較平穩。</p>`:`<p class="side">左邊選一個人，就會多出對這個人的影響。</p>`;
+function mainHTML(){
+  if(tab==="now")return `${head(M.p?"雙圈星盤":"現在的天空")}<div class="pw"><div>${M.w}${LEGEND}</div><div class="plist wideb" role="group" aria-label="${M.p?"現在的影響":"星和星的關係"}"><button type="button" ${at({k:"top"})}><b>今天的重點</b><span>${M.moon}</span></button>${M.p?M.l.map((r,i)=>`<button type="button" class="${ASP[r.asp].t}" ${at({k:"r",i})}><b>${title(r)}</b><span>${NP[r.to]}・${kind(r)}</span></button>`).join("")||`<p class="mut">現在沒有特別明顯的影響。</p>`:M.as.map((a,i)=>`<button type="button" class="${ASP[a.t].t}" ${at({k:"as",i})}><b>${B[a.a].n}和${B[a.b].n}</b><span>${ASP[a.t].s}</span></button>`).join("")}</div></div>
+    <div class="hint">${M.p?"內圈（深色）是出生時的星，外圈（藍色）是現在天上的星，連線表示正在互相影響。":"這是大環境的星盤，所以沒有宮位。"}點圖或清單，右邊會顯示說明；也可以按鍵盤的 ← →。</div>`;
+  if(tab==="month"){
+    const D0=new Date(M.now),k=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)},k0=k(M.now),n=k(M.end)-k0+1,w0=D0.getDay();
+    const cells=Array.from({length:n},(_,q)=>{const d=new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()+q);
+      return `<div class="cd${q?"":" now"}"><span class="dn2">${!q||d.getDate()===1?d.getMonth()+1+"/":""}${d.getDate()}${q?"":"<i>今天</i>"}</span>${M.ev.map((e,i)=>k(e.t)===k0+q?`<button type="button" class="ev2 ${M.top.includes(e)?"mon1":"plain"}" ${at({k:"e",i})}>${eTitle(e)}</button>`:"").join("")}</div>`});
+    return `<div class="pch"><h2>天空的重要日子</h2><span class="fl">金色邊是最值得先記的</span></div><div class="cg"><div class="wk">${[...WK].map(x=>`<span>${x}</span>`).join("")}</div>${'<div class="cd x"></div>'.repeat(w0)}${cells.join("")}${'<div class="cd x"></div>'.repeat((7-(w0+n)%7)%7)}</div>
+    <div class="ptl">${head(M.p?`對${nm()}的影響`:"對個人的影響")}${tline(30*DAY)}</div><div class="hint">點日子或時間條，右邊會顯示說明；也可以按鍵盤的 ← →。</div>`}
+  const c={"比較順":"up","需要調整的事較多":"down"},sh={"比較順":"比較順","需要調整的事較多":"多調整","有忙有順":"有忙有順","比較平靜":"平靜"};
+  return `<div class="pch"><h2>每個月</h2></div><div class="ystrip" style="--n:${M.mon.length};--m:7">${M.mon.map((m,i)=>{const o=mood1(m),d=new Date(m.a);return `<button type="button" class="${c[o]||""}" ${at({k:"m",i})} aria-label="${d.getFullYear()} 年 ${d.getMonth()+1} 月${o?"，"+o:""}"><b>${d.getMonth()+1} 月</b>${o?sh[o]:m.l.length+" 件"}</button>`}).join("")}</div>
+    <div class="ptl">${head(M.p?`對${nm()}的影響`:"對個人的影響")}${tline(366*DAY)}</div><div class="hint">點月份或時間條，右邊會顯示說明；也可以按鍵盤的 ← →。</div>`;
+}
+const mood1=m=>M.p&&M.scored?M.mood(m):"";
+// 點到單顆星、星座或宮位
+function spot(){
+  const {k,i}=sel,rs=f=>{const l=M.l.map((r,n)=>[r,n]).filter(([r])=>f(r));return l.length?`<h3 class="nx">正在發生的影響</h3><div class="pl3">${l.map(([r,n])=>`<button type="button" class="ev2 ${ASP[r.asp].t==="hard"?"hard":""}" data-sel="r:${n}"><small>${NP[r.to]}・${kind(r)}</small>${title(r)}</button>`).join("")}</div>`:`<p class="mut">現在沒有明顯的影響。</p>`};
+  if(k==="o"){const q=M.sky.find(x=>x.id===i),l=si(q.lon);return `<h2>現在的${B[i].n}・${S[l].n}</h2><p class="mut">${dm(q.lon)}${q.retro?"・"+tbtn("逆行"):""}${q.house?`・走在你的第 ${q.house} 宮`:""}</p><div class="txt"><p>${B[i].n}代表${B[i].w}。${S[l].n}的特質是${S[l].k}。</p>${q.house?`<p>現在走過你的${tbtn("宮"+(q.house-1),`第 ${q.house} 宮`)}（${H[q.house-1][0]}），和${H[q.house-1][1]}有關。</p>`:""}${q.retro&&RX[i]?`<p>${RX[i].w}</p>`:""}</div>${M.p?rs(r=>r.id===i):""}`}
+  if(k==="n"){const q=M.p.pts.find(x=>x.id===i),l=si(q.lon);return `<h2>你的${B[i].n}・${S[l].n}</h2><p class="mut">出生時的位置・${dm(q.lon)}${q.house&&i!=="asc"?`・第 ${q.house} 宮`:""}</p><div class="txt"><p>${B[i].n}代表${B[i].w}。${S[l].n}的特質是${S[l].k}。</p></div>${rs(r=>r.to===i)}<button type="button" class="btn" data-seg="natal">看完整的本命盤</button>`}
+  const T=TERM[(k==="s"?"座":"宮")+i],l=M.sky.filter(q=>k==="s"?si(q.lon)===i:q.house===i+1);
+  return `<h2>${T.n}</h2><div class="txt"><p>${T.d}</p></div><h3 class="nx">現在走到這裡的星</h3>${l.length?`<div class="pl3">${l.map(q=>`<button type="button" class="ev2 plain" data-sel="o:${q.id}"><small>${S[si(q.lon)].n} ${dm(q.lon)}</small>${B[q.id].n}</button>`).join("")}</div>`:`<p class="mut">現在沒有星在這裡。</p>`}`;
+}
+function detail(){
+  if(pane==="ai")return `<h2>交給 AI</h2><div>${aiIn()}</div>`;
+  if(pane==="rx")return `<h2>逆行期間</h2>${M.rxT}<h2 class="nx">日食和月食</h2><div>${M.ecT}</div><div class="hint">這裡看的是占星上的意義，不代表在你的所在地看得到。${tbtn("日食")}　${tbtn("月食")}</div>`;
+  if(pane==="env")return tab==="now"?`<h2>星體位置</h2>${M.posB}<h2 class="nx">星與星的關係（大環境）</h2><div>${M.asB}</div>`:tab==="year"?`<h2>年度主題</h2>${M.ySay&&M.p?`<div class="txt">${M.ySay}</div>`:""}<div>${M.slow}</div>`:`<h2>先記這幾天</h2><ul class="evs">${M.top.map(e=>eHTML(e,M.p)).join("")}</ul>`;
+  if(!sel)return `<p class="mut">這段時間沒有特別的事。</p>`;
+  const {k,i}=sel,n=M.seq.findIndex(x=>eq(x,sel)),nav=n<0?"":`<div class="pn"><button type="button" class="btn" data-st="-1"${n?"":" disabled"}>← 上一則</button><button type="button" class="btn" data-st="1"${n<M.seq.length-1?"":" disabled"}>下一則 →</button></div>`;
+  if(k==="top")return `<h2>今天的重點</h2><p class="mut">${M.d.getFullYear()}/${M.d.getMonth()+1}/${M.d.getDate()} ${hm(M.d)} 的天空。<button type="button" class="t" id="kRe">更新到現在</button></p><div>${M.moonB}${M.rxB}</div>${nav}`;
+  if(k==="r")return `<div>${card(M.l[i],i,M.p)}</div>${nav}`;
+  if(k==="as"){const a=M.as[i];return `<h2>${B[a.a].n}和${B[a.b].n}${ASP[a.t].s}</h2><p class="mut">${tbtn("相"+a.t,ASP[a.t].n)}・差 ${a.orb.toFixed(1)} 度</p><div class="txt"><p>${skyPair(a)}</p></div>${nav}`}
+  if(k==="e"){const e=M.ev[i];return `<div class="k">${when(e)}</div><h2>${eTitle(e)}</h2><div class="txt evd">${eBody(e,M.p)}</div>${nav}`}
+  if(k==="m"){const m=M.mon[i],d=new Date(m.a),o=mood1(m);return `<h2>${d.getFullYear()} 年 ${d.getMonth()+1} 月</h2>${o?`<p class="mut">${o}</p>`:""}${m.l.length?`<ul class="evs">${m.l.map(e=>eHTML(e,M.p)).join("")}</ul>`:`<p class="mut">這個月沒有重要的天象變化。</p>`}${nav}`}
+  return spot();
+}
+function paint(top){
+  $("kMain").innerHTML=mainHTML();
+  $("kDet").innerHTML=`${AU.tabBar(TB[tab],pane)}<div class="pb">${detail()}</div>`;
+  $("kDet").querySelectorAll("details.why").forEach(d=>{d.open=whyOpen;d.addEventListener("toggle",()=>whyOpen=d.open)});
+  if(!pane&&sel){const t=(["o","n","s","h"].includes(sel.k)?({o:"天",n:"內",s:"座",h:"宮"})[sel.k]+sel.i:""),r=sel.k==="r"?M.l[sel.i]:null;
+    $("kMain").querySelectorAll("svg g[data-t]").forEach(g=>g.classList.toggle("on",g.dataset.t===t||!!r&&(g.dataset.t==="天"+r.id||g.dataset.t==="內"+r.to)))}
+  if($("kText"))$("kText").textContent=ask();
+  if(top)$("kDet").scrollTop=0;
+}
+const pick=x=>{sel=x;pane="";paint(true)};
+function step(d){if($("sky").hidden)return AU.natalStep(d);if(!M||!$("kMain")||!sel)return false;const n=M.seq.findIndex(x=>eq(x,sel)),j=n<0?0:n+d;if(j<0||j>=M.seq.length)return true;pick(M.seq[j]);return $("kMain").querySelector('[aria-pressed=true]:not([data-cmp])')||true}
+AU.step=step;Object.defineProperty(AU,"skyWho",{get:()=>who});
+$("kOut").addEventListener("click",e=>{
+  if(!wide.matches||!$("kMain"))return;const g=e.target.closest("svg [data-t]"),b=e.target.closest("button"),back=q=>{const x=$("kOut").querySelector(q);if(x)x.focus({preventScroll:true})};
+  if(g){e.stopPropagation();AU.tipOff();const t=g.dataset.t,c=t[0];
+    if(c==="天")pick({k:"o",i:t.slice(1)});else if(c==="內")pick({k:"n",i:t.slice(1)});else if(c==="座"||c==="宮")pick({k:c==="座"?"s":"h",i:+t.slice(1)});
+    else{const [x,a,z]=t.split("|"),as=x.slice(1),i=M.p?M.l.findIndex(r=>r.id===a.slice(1)&&r.to===z.slice(1)&&r.asp===as):M.as.findIndex(q=>q.a===a.slice(1)&&q.b===z.slice(1)&&q.t===as);pick(i>=0?{k:M.p?"r":"as",i}:{k:"o",i:a.slice(1)})}
+    return}
+  if(!b||b.dataset.t)return;const D=b.dataset;
+  if(D.sel){const [k,i]=D.sel.split(":"),inMain=b.closest("#kMain");pick(i===undefined?{k}:{k,i:"rme".includes(k)||k==="as"?+i:i});back(inMain?`#kMain [data-sel="${D.sel}"]`:'[data-pane=""]')}
+  else if(D.go!==undefined){pick({k:"r",i:+D.go});back(`[data-go="${D.go}"]`)}
+  else if(D.pane!==undefined){pane=D.pane;paint(true);back(`[data-pane="${pane}"]`)}
+  else if(D.st){step(+D.st);back(`[data-st="${D.st}"]:not(:disabled)`)}
+  else if(D.cmp!==undefined){picked=true;who=D.cmp?{...(AU.inp||AU.saved.find(r=>r.me)||AU.saved[0])}:null;sel=null;draw();if(who)document.dispatchEvent(new CustomEvent("who",{detail:who}));back("[data-cmp]")}
+  else return;
+  e.stopImmediatePropagation();AU.tipOff();
+},true);
+wide.addEventListener("change",()=>{if(!$("sky").hidden)draw()});
 $("kOut").onclick=async e=>{
   const g=e.target.closest("[data-go]");if(g){const c=$("tr"+g.dataset.go),d=c.closest("details");if(d)d.open=true;c.scrollIntoView({block:"start"});return}
   if(e.target.closest("#kRe"))return draw();
@@ -2614,6 +2829,7 @@ const POS={巳:[1,1],午:[1,2],未:[1,3],申:[1,4],辰:[2,1],酉:[2,4],卯:[3,1]
 const palN=k=>k==="命宮"?k:k+"宮";
 
 let view="natal",di=-1,yr=0; // 正在看：本命 natal、十年 dec、一年 yr
+const pc=matchMedia("(min-width:1000px)");let pane="",whyOpen=true; // 電腦版右邊正在看的頁籤
 let who=null,c=null,o=null,alt=false,pick="命宮",aiText="",adding=false;
 const chip=p=>`<span class="zst ${p.state}">${R.STATE[p.state][0]}</span>`;
 const lead=p=>p.name==="命宮"&&p.combo?p.combo:p.main.join("");
@@ -2697,7 +2913,7 @@ function pHead(P,name){
     ${a.role===b.role?row("機會和壓力都在同一個地方",`<b>${SHORT[a.role]}</b>：有機會，也特別放不下。一次處理一件事，會比較輕鬆。`):row("機會比較多的地方",say(a))+row("容易卡住的地方",say(b))}</dl></div>`;
 }
 let askSex=false;
-function periodHTML(){
+function periodHTML(W){
   if(!who.sex||askSex)return `<section><div class="zsum"><p style="font-size:17px;line-height:1.7">傳統排法的十年順序分成男、女兩種，方向相反。要用哪一種？</p><div class="bkrow"><button type="button" class="btn pri" data-sex="m" style="min-height:44px">男</button><button type="button" class="btn pri" data-sex="f" style="min-height:44px">女</button></div><p class="hint">只影響十年和每年的運勢，不影響本命盤。${AU.saved.some(r=>AU.same(r,who))?"選擇會和這個人的資料一起存在這台裝置。":""}</p></div></section>`;
   const {L,D,layers,ds,b}=span(),dec=view==="dec",P=R.readPeriod(c,layers,view),cy=now();
   let title,sub,name,prev,next,here="";
@@ -2713,12 +2929,14 @@ function periodHTML(){
   if(!dec&&D){const dp=R.readPeriod(c,[[D,1]],"dec");link=`<p class="hint" style="font-size:14px">放在這十年裡看：${D.years[0]}–${D.years[1]} 年的主軸是${dp.theme}。${yr} 年是其中一段，不會蓋掉它。</p>`}
   if(dec)link=`<p class="hint" style="font-size:14px">可以把${zt("本命盤")}想成底子，十年像氣候，一年像天氣。底子不會因為這十年而改變。</p>`;
   periodText=[dec?"【目前查看的十年】":`【${yr} 年】`,...(dec?[]:[`這一年的年份：${L.stem}${L.br}`]),`命宮走到本命的${palN(P.pal.命宮.natal)}`,"四化："+P.hua.map(x=>`${x.star}${x.h}在${dec?"十年":"流年"}的${palN(x.role)}（本命${palN(x.natal)}）`).join("；")];
+  const how=`<p>${dec?`每十年會走到命盤的下一格（${zt("大限")}），並依那一格的天干多出四個標記（${zt("四化")}）。`:`每年依當年的生肖走到命盤的一格（${zt("流年")}），並依年份多出四個標記（${zt("四化")}）。這十年的標記也算進來，力道減半。`}再加上祿存、擎羊、陀羅三顆會移動的星，和 ${ZBASE.n.toLocaleString()} 張虛構命盤的${dec?"十年":"一年"}比較。</p><p>比重是本程式自訂的，不是科學測量，也不能預測一定會發生什麼事。</p><p>十年順序目前用「${who.sex==="f"?"女":"男"}」的排法。<button type="button" class="t" data-sexask="1">更改</button></p>`;
+  if(W)return {title,sub,prev,next,here,note,link,how,P,L,D,ds,b,cy,dec,head:pHead(P,name)};
   return `<section><div class="zstep"><button type="button" class="btn" data-go="-1" ${prev?"":"disabled"} aria-label="${dec?"前一個十年":"前一年"}">‹</button><div><b>${title}</b><span>${sub}</span></div><button type="button" class="btn" data-go="1" ${next?"":"disabled"} aria-label="${dec?"下一個十年":"下一年"}">›</button></div>
     ${here?`<button type="button" class="btn" data-go="0" style="width:100%;margin-top:8px;min-height:44px">${here}</button>`:""}
     ${note?`<div class="warn"><p>${note}</p></div>`:""}<div style="margin-top:10px">${pHead(P,name)}</div>${link}</section>
   <section><div class="sec" style="margin-top:0">${kid?"三":"四"} 個 重 點</div><div class="zcards">${pCard(P,"官祿",kid?"學習":"工作")}${kid?"":pCard(P,"夫妻","感情")}${pCard(P,"財帛","金錢")}${pCard(P,"福德","心情與休息")}</div></section>
   <section><details class="gloss" style="margin-top:0"><summary>看全部十二個面向</summary><div class="appin">${ZT.PAL.map(k=>{const p=P.pal[k];return `<div class="zrow"><b>${SHORT[k]}</b>${chip(p)}<span>${p.hua.map(h=>`${HT[h.h]}（${zt(h.h)}）`).join("、")}</span></div>`}).join("")}</div></details>
-    <details class="gloss" style="margin-top:10px"><summary>怎麼算的</summary><div class="appin"><p>${dec?`每十年會走到命盤的下一格（${zt("大限")}），並依那一格的天干多出四個標記（${zt("四化")}）。`:`每年依當年的生肖走到命盤的一格（${zt("流年")}），並依年份多出四個標記（${zt("四化")}）。這十年的標記也算進來，力道減半。`}再加上祿存、擎羊、陀羅三顆會移動的星，和 ${ZBASE.n.toLocaleString()} 張虛構命盤的${dec?"十年":"一年"}比較。</p><p>比重是本程式自訂的，不是科學測量，也不能預測一定會發生什麼事。</p><p>十年順序目前用「${who.sex==="f"?"女":"男"}」的排法。<button type="button" class="t" data-sexask="1">更改</button></p></div></details></section>`;
+    <details class="gloss" style="margin-top:10px"><summary>怎麼算的</summary><div class="appin">${how}</div></details></section>`;
 }
 let periodText=[];
 const KID="內容是以成人生活寫的。孩子還小，請當成大人陪伴時的參考，不要拿來要求孩子。";
@@ -2733,28 +2951,100 @@ function draw(){
   const u=c0.used,name=esc(who.name||"你"),saved=AU.saved.find(r=>AU.same(r,who));
   const keep=$("zText")&&$("zText").classList.contains("on");periodText=[];
   const kid=now()-Z.birthYear(c)+1<18;
+  const axis=`${o.axis.map(a=>`<div class="zbar"><span>${a.n}</span><div><i style="width:${a.p}%"></i></div><b>${a.p}</b></div><small>${a.d}</small>`).join("")}
+    <p class="hint">數字越大，代表和一般命盤相比越明顯。這是做事習慣，不是能力高低；例如「人緣」低，只代表比較不主動社交。</p>`;
+  const pats=`${o.patterns.length?o.patterns.map(p=>`<div class="zb"><h3>${p.w}（${esc(p.k)}）</h3><p>${p.d}</p><p style="font-size:14px;color:var(--mute)">成立條件：${p.c}。約 ${p.rate}% 的命盤有。</p>${p.q?`<div class="zq"><p style="font-size:15px">${p.q[2]}</p><small>「${p.q[0]}」《紫微斗數全書》${p.q[1]}</small></div>`:""}</div>`).join(""):"<p>這裡只檢查 31 種常見組合。沒有不代表不好，直接看上面的說明就可以。</p>"}<p class="hint">古人叫${zt("格局")}，是整理重點的捷徑，不是人生等級。</p>`;
+  const dict=`<dl>${[...Object.keys(ZT.TERM).map(k=>"紫"+k),...ZT.PAL.map(k=>"紫宮"+k),...Object.keys(ZT.STAR).map(k=>"紫"+k),...Object.keys(ZT.MINOR).map(k=>"紫"+k)].map(k=>`<dt>${TERM[k].n}</dt><dd>${TERM[k].d}</dd>`).join("")}</dl>`;
+  const src=`<p>每一格自己算 1 份，正對面算半份，另外兩格各算 0.3 份。星星的助力、壓力和亮度都先換成數字，再和 ${ZBASE.n.toLocaleString()} 張虛構命盤比較。</p><p>這些比重是本程式自訂的整理方法，不是科學測量，也不是哪一派的標準。解讀文字對照下列資料後重新撰寫；古書裡宿命或歧視的說法不採用。</p><ul style="padding-left:1.2em;margin-top:8px">${ZT.SOURCES.map(([n,l,d])=>`<li><a href="${l}" target="_blank" rel="noopener" style="color:var(--accent)">${n}</a>：${d}</li>`).join("")}</ul>`;
+  const acts=`${saved&&saved.me?`<p style="font-size:15px;color:var(--mute)">這是預設的人，打開紫微就會先看到。</p><button class="btn" type="button" id="zUnme">取消預設</button>`:`<button class="btn pri" type="button" id="zMe">設為預設的人</button>${saved?"":`<button class="btn" type="button" id="zSave">只存起來，不設預設</button>`}<div class="hint" style="margin:0">稱呼和出生資料只會存在這台裝置。共用的電腦或手機不建議存。</div>`}
+    <div class="copyrow"><button class="btn pri" type="button" id="zCopy">複製命盤問 AI</button><button class="btn" type="button" id="zView" aria-expanded="false" style="width:auto">預覽</button></div>
+    <div class="hint" style="margin:0">內容不含稱呼、生日和出生地。</div><pre id="zText"></pre>`;
+  const edge=`${u.edge!==null&&u.edge!==undefined?`<div class="warn" style="margin:0 0 10px"><p>${alt?"現在看的是另一個時辰的結果，只用來比較。":`出生時間換算後，離${zt("時辰")}交界只有約 ${u.edge} 分鐘。如果當初記錄的時間有誤差，整張命盤可能會不同。`}</p><button type="button" class="btn" id="zAlt" style="margin-top:8px;min-height:44px">${alt?"回到原本的時辰":"比較另一個時辰"}</button></div>`:""}`;
+  $("zOut").classList.toggle("pc",pc.matches);
+  if(pc.matches){drawPC({axis,pats,dict,src,acts,edge,kid,name,keep});return}
   const tabs=`<div class="tabs" id="zTabs" style="margin:0">${[["natal","本命"],["dec","這十年"],["yr","這一年"]].map(([k,t])=>`<button type="button" data-v="${k}" class="${k===view?"on":""}" aria-pressed="${k===view}">${t}</button>`).join("")}</div>`;
   const mid=view==="natal"?null:periodHTML();
   $("zOut").innerHTML=`<section>
     ${tabs}<div class="sec">${name} 的 ${{natal:"重 點",dec:"十 年",yr:"一 年"}[view]}</div>
-    ${u.edge!==null&&u.edge!==undefined?`<div class="warn" style="margin:0 0 10px"><p>${alt?"現在看的是另一個時辰的結果，只用來比較。":`出生時間換算後，離${zt("時辰")}交界只有約 ${u.edge} 分鐘。如果當初記錄的時間有誤差，整張命盤可能會不同。`}</p><button type="button" class="btn" id="zAlt" style="margin-top:8px;min-height:44px">${alt?"回到原本的時辰":"比較另一個時辰"}</button></div>`:""}
+    ${edge}
     ${mid?"":(kid?`<div class="warn" style="margin:0 0 10px"><p>${KID}</p></div>`:"")+headline()}</section>
   ${mid||`<section><div class="sec" style="margin-top:0">四 個 重 點</div><div class="zcards">${card("命宮","個性")}${kid?card("父母","和長輩"):card("夫妻","感情")}${card("官祿",kid?"學習":"工作")}${card("財帛","金錢")}</div></section>
   <section><div class="sec" style="margin-top:0">十 二 個 生 活 面 向</div><div id="zGrid">${grid()}</div><div id="zPal" aria-live="polite">${panel()}</div></section>
   <section><div class="sec" style="margin-top:0">個 性 傾 向</div>
-    ${o.axis.map(a=>`<div class="zbar"><span>${a.n}</span><div><i style="width:${a.p}%"></i></div><b>${a.p}</b></div><small>${a.d}</small>`).join("")}
-    <p class="hint">數字越大，代表和一般命盤相比越明顯。這是做事習慣，不是能力高低；例如「人緣」低，只代表比較不主動社交。</p></section>
+    ${axis}</section>
   <section>
-    <details class="gloss" style="margin-top:0"><summary>特別的組合（${o.patterns.length?o.patterns.length+" 個":"沒有，很常見"}）</summary><div class="appin">${o.patterns.length?o.patterns.map(p=>`<div class="zb"><h3>${p.w}（${esc(p.k)}）</h3><p>${p.d}</p><p style="font-size:14px;color:var(--mute)">成立條件：${p.c}。約 ${p.rate}% 的命盤有。</p>${p.q?`<div class="zq"><p style="font-size:15px">${p.q[2]}</p><small>「${p.q[0]}」《紫微斗數全書》${p.q[1]}</small></div>`:""}</div>`).join(""):"<p>這裡只檢查 31 種常見組合。沒有不代表不好，直接看上面的說明就可以。</p>"}<p class="hint">古人叫${zt("格局")}，是整理重點的捷徑，不是人生等級。</p></div></details>
+    <details class="gloss" style="margin-top:0"><summary>特別的組合（${o.patterns.length?o.patterns.length+" 個":"沒有，很常見"}）</summary><div class="appin">${pats}</div></details>
     <details class="gloss" style="margin-top:10px"><summary>排盤資料</summary><div class="appin">${info()}</div></details>
-    <details class="gloss" style="margin-top:10px"><summary>紫微名詞小辭典</summary><dl>${[...Object.keys(ZT.TERM).map(k=>"紫"+k),...ZT.PAL.map(k=>"紫宮"+k),...Object.keys(ZT.STAR).map(k=>"紫"+k),...Object.keys(ZT.MINOR).map(k=>"紫"+k)].map(k=>`<dt>${TERM[k].n}</dt><dd>${TERM[k].d}</dd>`).join("")}</dl></details>
-    <details class="gloss" style="margin-top:10px"><summary>怎麼算的、資料來源</summary><div class="appin"><p>每一格自己算 1 份，正對面算半份，另外兩格各算 0.3 份。星星的助力、壓力和亮度都先換成數字，再和 ${ZBASE.n.toLocaleString()} 張虛構命盤比較。</p><p>這些比重是本程式自訂的整理方法，不是科學測量，也不是哪一派的標準。解讀文字對照下列資料後重新撰寫；古書裡宿命或歧視的說法不採用。</p><ul style="padding-left:1.2em;margin-top:8px">${ZT.SOURCES.map(([n,l,d])=>`<li><a href="${l}" target="_blank" rel="noopener" style="color:var(--accent)">${n}</a>：${d}</li>`).join("")}</ul></div></details>
+    <details class="gloss" style="margin-top:10px"><summary>紫微名詞小辭典</summary>${dict}</details>
+    <details class="gloss" style="margin-top:10px"><summary>怎麼算的、資料來源</summary><div class="appin">${src}</div></details>
   </section>`}
   <section class="zacts"><div class="sec" style="margin:0">存 起 來 與 分 享</div>
-    ${saved&&saved.me?`<p style="font-size:15px;color:var(--mute)">這是預設的人，打開紫微就會先看到。</p><button class="btn" type="button" id="zUnme">取消預設</button>`:`<button class="btn pri" type="button" id="zMe">設為預設的人</button>${saved?"":`<button class="btn" type="button" id="zSave">只存起來，不設預設</button>`}<div class="hint" style="margin:0">稱呼和出生資料只會存在這台裝置。共用的電腦或手機不建議存。</div>`}
-    <div class="copyrow"><button class="btn pri" type="button" id="zCopy">複製命盤問 AI</button><button class="btn" type="button" id="zView" aria-expanded="false" style="width:auto">預覽</button></div>
-    <div class="hint" style="margin:0">內容不含稱呼、生日和出生地。</div><pre id="zText"></pre></section>`;
+    ${acts}</section>`;
   aiText=ai();$("zText").textContent=aiText;if(keep){$("zText").classList.add("on");$("zView").setAttribute("aria-expanded",true)}
+}
+// ---- 電腦版：中間是命盤，右邊固定放選到那一格的說明
+const PT=[["","細節"],["all","整體"],["how","怎麼算"],["save","存與分享"]],PV=[["natal","本命"],["dec","這十年"],["yr","這一年"]];
+let X=null,Q=null;
+function drawPC(x){
+  X=x;Q=view==="natal"?null:periodHTML(true);const ask=typeof Q==="string";
+  $("zOut").classList.toggle("solo",ask);
+  $("zOut").innerHTML=`<div class="pM"><div class="ph"><h1>${x.name}的命盤</h1><div class="pseg" role="group" aria-label="看哪一段">${PV.map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join("")}</div></div>${x.edge}
+    ${ask?Q:`${x.kid&&!Q?`<div class="warn" style="margin:0"><p>${KID}</p></div>`:""}${Q?stepper():""}${Q?Q.head:headline()}<div id="zGrid"></div><div class="hint" style="margin:0">點一格，右邊會顯示說明。也可以按鍵盤的 ← → 一格一格看。虛線框是和它互相影響的格子。</div>`}</div>
+    ${ask?"":`<aside class="pD" id="zDet" aria-label="細節"></aside>`}`;
+  if(ask)Q=null;else paint();aiText=ai();fillText();
+}
+function fillText(){const t=$("zText");if(t){t.textContent=aiText;t.classList.toggle("on",!!X.keep);$("zView").setAttribute("aria-expanded",!!X.keep)}}
+// 上方的時間列：十年看 12 段，一年看同一個十年裡的每一年
+function stepper(){
+  const {dec,D,L,ds,b,cy}=Q,bt=(on,now,v,big,small)=>`<button type="button" data-at="${v}" aria-pressed="${on}"${now?' class="cur"':""}><b>${big}</b>${small}</button>`;
+  let l;if(dec)l=ds.map((d,i)=>bt(i===di,cy>=d.years[0]&&cy<=d.years[1],i,d.range.join("–"),d.years[0]+" 起"));
+  else{const a=D?D.years[0]:b,e=Math.min(D?D.years[1]:ds[0].years[0]-1,b+119,YMAX);l=Array.from({length:e-a+1},(_,i)=>bt(a+i===yr,a+i===cy,a+i,a+i,(a+i-b+1)+" 歲"))}
+  return `<section class="pstep"><div class="pch"><h2>${Q.title}</h2><span class="fl">${Q.sub}</span><span class="nv"><button type="button" class="btn" data-go="-1" ${Q.prev?"":"disabled"} aria-label="${dec?"前一個十年":"前一年"}">‹</button>${Q.here?`<button type="button" class="btn" data-go="0">${Q.here}</button>`:""}<button type="button" class="btn" data-go="1" ${Q.next?"":"disabled"} aria-label="${dec?"下一個十年":"下一年"}">›</button></span></div>
+    <div class="ystrip" aria-label="${dec?"每個十年（虛歲）":"每一年"}" style="--n:${Math.max(10,l.length)};--m:${dec?6:10}">${l.join("")}</div>${Q.note?`<div class="warn" style="margin:0"><p>${Q.note}</p></div>`:""}</section>`;
+}
+function grid2(){
+  const P=Q.P,role={},cur=P.pal[pick].i,rel=[4,6,8].map(d=>(cur+d)%12);ZT.PAL.forEach(k=>role[P.pal[k].i]=k);
+  return `<div class="zg" role="group" aria-label="${Q.title}的十二個生活面向">${c.pal.map((n,i)=>{const k=role[i],q=P.pal[k],[r,l]=POS[n.br];
+    return `<button type="button" data-k="${k}" class="${q.state}${rel.includes(i)?" rel":""}" aria-pressed="${k===pick}" style="grid-area:${r}/${l}" aria-label="${ZT.PALACE[k].w}，${R.STATE[q.state][0]}"><b>${SHORT[k]}<small>${palN(k)}</small></b><span class="s">${q.hua.map(h=>`<span>${HT[h.h]}<em>${h.h[1]}</em></span>`).join("<br>")}</span><span class="e">${q.state==="rich"?"費力":ST[q.state]}<small>走到本命的${SHORT[n.n]}</small></span></button>`}).join("")}
+    <div class="ctr"><b>${Q.title}</b><span>${zt("化祿","祿")} 機會多　${zt("化權","權")} 想主導<br>${zt("化科","科")} 有口碑　${zt("化忌","忌")} 放不下</span></div></div>`;
+}
+// 同一格在本命、十年、一年各是什麼狀態
+function layers(){
+  if(!who.sex)return "";
+  const b=Z.birthYear(c),cy=now(),ds=Z.decades(c),D=Q&&Q.D||Q&&Q.dec&&Q.L||ds.find(d=>cy>=d.years[0]&&cy<=d.years[1]),y=Q&&!Q.dec?yr:D&&Q&&Q.dec&&(cy<D.years[0]||cy>D.years[1])?D.years[0]:cy;
+  const row=(v,t,st,at)=>`<button type="button" data-lv="${v}" data-at2="${at}" aria-pressed="${v===view}"><span>${t}</span>${chip({state:st})}</button>`,l=[row("natal","本命",o.pal[pick].state,"")];
+  if(D)l.push(row("dec",`${D.years[0]}–${D.years[1]}`,R.readPeriod(c,[[D,1]],"dec").pal[pick].state,ds.findIndex(d=>d.years[0]===D.years[0])));
+  if(y>=b&&y<=Math.min(b+119,YMAX)){const L=Z.year(c,y),d=ds.find(q=>L.age>=q.range[0]&&L.age<=q.range[1]);l.push(row("yr",y+" 年",R.readPeriod(c,d?[[d,.5],[L,1]]:[[L,1]],"yr").pal[pick].state,y))}
+  return l.length>1?`<div class="play"><h3>「${SHORT[pick]}」放在不同時間看</h3>${l.join("")}</div>`:"";
+}
+function detail(){
+  if(pane==="all")return `<h2>個性傾向</h2><div>${X.axis}</div><h2 class="nx">特別的組合</h2><div>${X.pats}</div>`;
+  if(pane==="how")return `<h2>排盤資料</h2><div>${info()}</div><h2 class="nx">怎麼算的</h2><div class="txt">${Q?Q.how:""}${X.src}</div><details class="gloss" style="margin:0"><summary>紫微名詞小辭典</summary>${X.dict}</details>`;
+  if(pane==="save")return `<h2>存起來與分享</h2><div class="zacts">${X.acts}</div>`;
+  const i=ZT.PAL.indexOf(pick),nav=`<div class="pn"><button type="button" class="btn" data-st="-1">← ${SHORT[ZT.PAL[(i+11)%12]]}</button><button type="button" class="btn" data-st="1">${SHORT[ZT.PAL[(i+1)%12]]} →</button></div>`;
+  if(!Q)return `<div id="zPal">${panel()}</div>${layers()}${nav}`;
+  const p=Q.P.pal[pick];
+  return `<div id="zPal"><div class="h"><h2>${ZT.PALACE[pick].w} <small>${tbtn("紫宮"+pick,palN(pick))}</small></h2>${chip(p)}</div><p class="mut">${Q.title}</p><p style="font-size:16px;line-height:1.7">${ZT.PAREA[pick]?ZT.PAREA[pick][p.state]:R.STATE[p.state][1]}</p>${pBody(p,Q.P)}</div>${layers()}${Q.link}${nav}`;
+}
+function paint(top){
+  $("zGrid").innerHTML=Q?grid2():grid();
+  $("zDet").innerHTML=`<div class="pt" role="group" aria-label="右邊要看什麼">${PT.map(([k,t])=>`<button type="button" data-pane="${k}" aria-pressed="${k===pane}">${t}</button>`).join("")}</div><div class="pb">${detail()}</div>`;
+  $("zDet").querySelectorAll("details.why").forEach(d=>{d.open=whyOpen;d.addEventListener("toggle",()=>whyOpen=d.open)});
+  if(top)$("zDet").scrollTop=0;fillText();
+}
+function step(d){if(!$("zGrid"))return false;pick=ZT.PAL[(ZT.PAL.indexOf(pick)+d+12)%12];pane="";paint(true);return $("zGrid").querySelector(`[data-k="${pick}"]`)}
+function pcClick(b){
+  const D=b.dataset,back=q=>{const x=$("zOut").querySelector(q);if(x)x.focus({preventScroll:true})};
+  if(D.k){pick=D.k;pane="";paint(true);back(`#zGrid [data-k="${pick}"]`)}
+  else if(D.pane!==undefined){pane=D.pane;paint(true);back(`[data-pane="${pane}"]`)}
+  else if(D.st){step(+D.st);back(`[data-st="${D.st}"]`)}
+  else if(D.v){view=D.v;askSex=false;draw();back(`[data-v="${view}"]`)}
+  else if(D.lv){view=D.lv;if(view==="dec")di=+D.at2;if(view==="yr")yr=+D.at2;draw();back(`[data-lv="${view}"]`)}
+  else if(D.at){if(view==="dec")di=+D.at;else yr=+D.at;draw();back(`[data-at="${D.at}"]`)}
+  else if(D.sexask){askSex=true;draw();scrollTo(0,0)}
+  else if(b.id==="zView"){X.keep=!X.keep;fillText()}
+  else return false;
+  return true;
 }
 function ai(){
   const st=s=>s.n+(s.b?`(${s.b})`:"")+(s.h||"");
@@ -2775,7 +3065,7 @@ function drawWho(){
 function form(on){adding=on;$("zForm").hidden=!on;$("zAdd").textContent=on?"取消新增":"新增一個人的生日"}
 function show(r,go){
   who={...r};delete who.me;alt=false;pick="命宮";di=-1;yr=0;askSex=false;drawWho();document.dispatchEvent(new CustomEvent("who",{detail:who}));
-  if(r.unk){form(false);c0=null;$("zOut").hidden=false;$("zOut").innerHTML=`<div class="warn"><p>${esc(r.name||"這個人")}的出生時間還不知道。紫微斗數一定要有出生時間才能排盤，差兩小時結果就會不同。</p><p>可以查出生證明，或向戶政事務所詢問當年的出生登記資料。知道之後，按上面的「新增一個人的生日」重新填一次。</p></div>`;return}
+  if(r.unk){form(false);c0=null;$("zOut").classList.remove("pc","solo");$("zOut").hidden=false;$("zOut").innerHTML=`<div class="warn"><p>${esc(r.name||"這個人")}的出生時間還不知道。紫微斗數一定要有出生時間才能排盤，差兩小時結果就會不同。</p><p>可以查出生證明，或向戶政事務所詢問當年的出生登記資料。知道之後，按上面的「新增一個人的生日」重新填一次。</p></div>`;return}
   try{c0=Z.chart(r)}catch(e){console.error(e);toast("這個日期排不出命盤，請確認出生資料");return}
   form(false);$("zOut").hidden=false;draw();if(go)$("zOut").scrollIntoView({block:"start"});
 }
@@ -2785,17 +3075,18 @@ function enter(){
   if(!who){const r=l.find(x=>x.me)||AU.inp||l[0];if(r){show(r);return}}
   drawWho();form(adding||!who);if(!who)$("zOut").hidden=true;
 }
-AU.zw={get who(){return who},enter,submit(r){show(r,true)},open(r,v,n){view=v||view;show(r);if(n&&c0&&who.sex){yr=n;draw()}$("zOut").scrollIntoView({block:"start"})}};
+AU.zw={get who(){return who},enter,submit(r){show(r,true)},open(r,v,n){view=v||view;show(r);if(n&&c0&&who.sex){yr=n;draw()}if(pc.matches)scrollTo(0,0);else $("zOut").scrollIntoView({block:"start"})},step};
 $("zWho").onchange=e=>{const v=e.target.value;if(v!==""&&v!=="cur")show(AU.saved[+v])};
 $("zAdd").onclick=()=>{if(adding){form(false);return}form(true);$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aName").focus()};
 document.addEventListener("people",()=>{if($("app-zw").hidden)return;
   if(who&&!AU.saved.some(r=>AU.same(r,who))&&!c0)who=null;drawWho();if(who&&c0)draw();else if(!who)enter()});
 $("zOut").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||b.dataset.t)return;
+  if(pc.matches&&c0&&pcClick(b))return;
   if(b.dataset.v){view=b.dataset.v;askSex=false;draw();$("zTabs").querySelector(`[data-v=${view}]`).focus({preventScroll:true});return}
   if(b.dataset.go){const g=+b.dataset.go;if(view==="dec")di=g?di+g:-1;else yr=g?yr+g:0;draw();const q=$("zOut").querySelector(`[data-go="${g}"]:not(:disabled)`)||$("zOut").querySelector("[data-go]:not(:disabled)");if(q)q.focus({preventScroll:true});return}
   if(b.dataset.sexask){askSex=true;draw();$("zTabs").scrollIntoView({block:"start"});return}
-  if(b.dataset.sex){const old={...who};who.sex=b.dataset.sex;askSex=false;di=-1;c0=Z.chart(who);if(!AU.patch(old,{sex:who.sex}))draw();$("zTabs").scrollIntoView({block:"start"});return}
+  if(b.dataset.sex){const old={...who};who.sex=b.dataset.sex;askSex=false;di=-1;c0=Z.chart(who);if(!AU.patch(old,{sex:who.sex}))draw();if(pc.matches)scrollTo(0,0);else $("zTabs").scrollIntoView({block:"start"});return}
   if(b.dataset.k){pick=b.dataset.k;$("zGrid").innerHTML=grid();$("zPal").innerHTML=panel();$("zGrid").querySelector(`[data-k="${pick}"]`).focus({preventScroll:true});
     if($("zPal").getBoundingClientRect().top>innerHeight*.75)$("zGrid").firstElementChild.scrollIntoView({block:"start"});return}
   if(b.id==="zAlt"){alt=!alt;di=-1;draw();$("zAlt").focus({preventScroll:true})}
@@ -2806,6 +3097,7 @@ $("zOut").addEventListener("click",async e=>{
   if(b.id==="zCopy"){try{await navigator.clipboard.writeText(aiText);toast("已複製，可直接貼給 AI")}
     catch(_){const t=$("zText");t.classList.add("on");const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("請長按選取的文字複製")}}
 });
+pc.addEventListener("change",()=>{if(!$("app-zw").hidden&&c0)draw()});
 if(!$("app-zw").hidden)AU.setMode("zw");
 })();
 
@@ -3297,7 +3589,7 @@ function draw(){
   document.querySelector(".swho").hidden=m==="xlr";
   $("sWho").innerHTML=(cur&&i<0?`<option value="cur">${esc(lab({...cur,me:false}))}・還沒存</option>`:"")+l.map((r,k)=>`<option value="${k}">${esc(lab(r))}</option>`).join("")+(cur?"":`<option value="" selected>${l.length?"請選一個人":"還沒有資料"}</option>`);
   if(cur)$("sWho").value=i<0?"cur":String(i);
-  const f=m==="way"?$("wForm"):m==="zw"?$("zForm"):null;$("sAdd").textContent=f&&!f.hidden&&cur?"取消新增":"新增一個人";
+  const f=m==="way"?$("wForm"):m==="zw"?$("zForm"):null,ad=m==="astro"?$("sky").hidden&&AU.inp&&!$("app-astro").classList.contains("done"):f&&!f.hidden&&cur;$("sAdd").textContent=ad?"取消新增":"新增一個人";
 }
 function open(r){
   const m=tab();
@@ -3308,13 +3600,13 @@ document.addEventListener("who",e=>{const {me,...r}=e.detail;cur=r;draw()});
 document.addEventListener("people",()=>{if(cur&&!AU.saved.some(r=>AU.same(r,cur))&&!(AU.way.who&&AU.same(AU.way.who,cur))&&!(AU.inp&&AU.same(AU.inp,cur))&&!(AU.zw.who&&AU.same(AU.zw.who,cur)))cur=null;draw()});
 $("sWho").onchange=e=>{const v=e.target.value;if(v!==""&&v!=="cur"){open(AU.saved[+v]);scrollTo(0,0)}};
 $("sAdd").onclick=()=>{const m=tab();
-  if(m==="astro"){if(!$("sky").hidden)$("aSub").querySelector("[data-s=natal]").click();$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aForm").scrollIntoView({block:"start"});$("aName").focus({preventScroll:true})}
+  if(m==="astro"){if($("sky").hidden&&AU.inp&&!$("app-astro").classList.contains("done"))AU.done(true);else{if(!$("sky").hidden)$("aSub").querySelector("[data-s=natal]").click();AU.newNatal()}}
   else{$(m==="zw"?"zAdd":"wAdd").click();if(!$(m==="zw"?"zForm":"wForm").hidden)scrollTo(0,0)}
   draw()};
 // 換頁時帶著同一個人；各頁打開時會先放預設的人，所以要在那之前記住
 let was=null;$("mode").addEventListener("click",()=>{was=cur},true);
 $("mode").addEventListener("click",e=>{if(!e.target.closest("button"))return;const m=tab(),c=was;
-  if(pc.matches&&c){const w=m==="way"?AU.way.who:m==="zw"?AU.zw.who:m==="astro"&&$("sky").hidden?AU.inp:c;if(!w||!AU.same(w,c))open(c)}
+  if(pc.matches&&c){const w=m==="way"?AU.way.who:m==="zw"?AU.zw.who:m==="astro"?$("sky").hidden?AU.inp:AU.skyWho||c:c;if(!w||!AU.same(w,c))open(c)}
   draw();if(pc.matches)scrollTo(0,0)});
 
 // ---- 名詞說明：滑過去就看，點了會固定
@@ -3324,6 +3616,7 @@ function place(b){
   const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,below=r.bottom+8+h<innerHeight-8;
   tip.style.left=Math.max(12,Math.min(innerWidth-w-24,r.left))+"px";tip.style.top=(below?r.bottom+8:Math.max(8,r.top-h-8))+"px";
 }
+AU.tipOff=()=>{clearTimeout(t);tip.hidden=true;reset()};
 const reset=()=>{tip.classList.remove("near","hov");tip.style.left=tip.style.top=""};
 function leave(){clearTimeout(t);on=null;if(tip.classList.contains("hov")){tip.hidden=true;reset()}}
 document.addEventListener("mouseover",e=>{
@@ -3334,6 +3627,11 @@ document.addEventListener("mouseover",e=>{
 document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");clearTimeout(t);tip.classList.remove("hov");if(b&&pc.matches&&!tip.hidden)place(b);else if(tip.hidden||!pc.matches)reset()});
 addEventListener("scroll",leave,{passive:true,capture:true});
 document.addEventListener("keydown",leave);
+// ← → 一項一項看（方向頁有自己的）
+document.addEventListener("keydown",e=>{
+  if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!pc.matches||!tip.hidden||e.target.closest("input,select,textarea"))return;
+  const m=tab(),f=m==="zw"?AU.zw.step:m==="astro"?AU.step:null,b=f&&f(e.key==="ArrowLeft"?-1:1);if(!b)return;
+  e.preventDefault();if(b.focus){b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"})}});
 pc.addEventListener("change",()=>{leave();reset();draw()});
 cur=AU.way.who||AU.zw.who||AU.inp||null;draw();
 })();
