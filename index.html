@@ -305,16 +305,10 @@ body.astro .wrap{max-width:1040px}
 .wcal .ci a{font-size:13px;color:var(--accent);padding:14px 0 14px 6px;white-space:nowrap}
 .wcal .btn{min-height:46px;width:100%}.wcal .how{border-top:1px solid var(--line);padding-top:10px}.wcal .how summary{padding:0;font-size:15px}.wcal .how p{font-size:15px;line-height:1.7;margin-top:6px}
 .wday.past{opacity:.55}
-/* 電腦版：左邊方向和對照，右邊日子和行事曆 */
-#app-way #wOut.wide{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
-.wide .wL,.wide .wR{display:grid;gap:22px;min-width:0}.wide .wL>*,.wide .wR>*{min-width:0}.wide>.wgo,.wide>.zacts{grid-column:1/-1;max-width:760px;width:100%;margin:0 auto}
-.wide .wtop h2{font-size:30px}
-.wareas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wa{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;font-size:15px;line-height:1.65}
 .wa h3{font-size:19px;color:var(--ink);display:flex;gap:10px;align-items:center}.wa h4{font-size:14px;font-weight:400;color:var(--mute);display:flex;gap:8px;align-items:center;margin-top:14px}
 .wa p{margin-top:8px}.wa ul{padding-left:1.1em;margin-top:6px;color:var(--mute);font-size:14px}.wa li+li{margin-top:3px}
 .wb{display:grid;grid-template-columns:auto minmax(0,1fr) 1.8em;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}.wb i{height:7px;border-radius:4px;background:var(--panel2);overflow:hidden}.wb u{display:block;height:100%;background:#7fa6c9}.wb .t u{background:#cf8877}.wb em{font-style:normal;text-align:right}
-.wm+.wm{margin-top:20px}.wm h3{font-size:19px;color:var(--accent)}.wm h3 small{font-size:13px;font-weight:400;color:var(--mute);margin-left:10px}.wm>p{font-size:16px;margin:2px 0 10px}
 /* 一整年的規劃 */
 .ysum{font-size:16px;line-height:1.8}.ysum b{font-weight:600;color:var(--ink)}
 .ystrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
@@ -329,8 +323,7 @@ body.astro .wrap{max-width:1040px}
 .wcal .ci{grid-template-columns:minmax(0,1fr) auto}.wcal .ci label{grid-row:1/3}.wcal .ci a,.wcal .see{grid-column:2;justify-self:end;padding:7px 0 7px 8px;min-height:36px;display:flex;align-items:center}
 .wcal .ci{row-gap:0;padding:6px 0}.wcal .see{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .wcal .cw{grid-column:1/-1;background:var(--panel2);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:15px;line-height:1.7}.wcal .cw{color:var(--txt)}.wcal .cw p{margin:0;font-size:15px;color:var(--txt)}.wcal .cw p+p{margin-top:6px}
-@media(min-width:420px) and (max-width:899px){.ystrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(min-width:900px){.ystrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:420px){.ystrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* ---- 手機 APP：安全範圍、備份與安裝 ---- */
 body{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
@@ -341,11 +334,63 @@ body{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-ins
 .bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.appin .btn{min-height:44px;font-size:15px}
 #insBtn{width:100%;margin-top:12px}#insBtn[hidden]{display:none}#bkMsg{color:var(--accent)}#bkMsg:empty{display:none}
 
+/* ---- 電腦版（寬 1000px 以上）：左側選單、方向總覽、滑鼠提示 ---- */
+.brand,.swho{display:none}
+@media(min-width:1000px){
+html{color-scheme:dark}
+body{padding:0 28px 48px 236px}
+body .wrap,body.astro .wrap{max-width:1040px;padding-top:20px}
+#side{position:fixed;left:0;top:0;bottom:0;width:208px;background:var(--panel);border-right:1px solid var(--line);padding:26px 14px;display:flex;flex-direction:column;gap:22px;overflow:auto;z-index:2}
+.brand{display:block;font-family:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;font-size:22px;font-weight:700;letter-spacing:.2em;padding:0 12px}
+#side .mode{display:grid;grid-template-columns:1fr;gap:4px;background:none;border:0;padding:0;margin:0}
+#side .mode button{text-align:left;padding:0 12px;letter-spacing:.08em}#side .mode button:hover{background:var(--panel2);color:var(--ink)}
+#side .mode button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent);border-radius:0 7px 7px 0}
+.swho{display:grid;gap:8px;margin-top:auto}.swho label.f{margin:0;padding:0}.swho select,.swho .btn{width:100%;min-height:42px;font-size:15px;padding:8px 10px}
+/* 選人已經在左邊，頁面裡的就收起來 */
+#wPick,#zPick{display:none}
+#app-way header{display:none}
+body.way .wrap{max-width:1560px}
+#app-way #wOut.pc{max-width:none;margin:0;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.pM{display:grid;gap:13px;min-width:0}.pM>*{min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:20px}.ph h1{font-size:25px;letter-spacing:.06em}.ph .wyr{margin:0;width:260px;flex:none}.ph .wyr button{min-height:44px;padding:4px;font-size:15px;line-height:1.3}
+.pc .wtop{display:grid;grid-template-columns:1.15fr 1fr;padding:14px 18px;gap:0 20px}.pc .wtop h2{font-size:23px}.pc .wtop p{font-size:15px}.pc .wtop .ag{font-size:13px}
+.pc .wtop .c{border-top:0;border-left:1px dashed var(--line);margin:0;padding:0 0 0 20px}.pc .wtop .c>p:first-of-type{margin-top:8px}
+.pas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.pa{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--mute);font:inherit;font-size:13px;text-align:left;padding:9px 11px;cursor:pointer;display:grid;gap:4px;align-content:start}
+.pa b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;align-items:center;font-size:16px;color:var(--ink)}.pa .wtag{font-size:12px;font-weight:400;padding:0 8px}.pa>span{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}.pa .zst{white-space:nowrap;font-size:12px;padding:0 7px}
+.pa:hover,.ev2:hover,.pc .ystrip button:hover{background:var(--panel2);border-color:var(--mute)}
+.pa[aria-pressed=true],.ev2[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px;background:var(--panel2)}
+.pch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pch h2{font-size:20px}.pch .fl{font-size:14px;color:var(--mute)}.pch .nv{margin-left:auto;display:flex;gap:6px}.pch .nv .btn{padding:4px 13px;min-height:36px;font-size:15px}.pc .btn:disabled{opacity:.35;cursor:default}
+.pl{font-size:13px;border:1px solid #6d7178;border-radius:20px;padding:1px 10px;color:var(--ink)}.pl.up{border-color:#7fa6c9;color:#a9c6de}.pl.down{border:1px dashed #cf8877;color:#dba394}
+.pc .ystrip{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:10px 0}.pc .ystrip button{min-height:46px;padding:4px 0;font-size:12px}.pc .ystrip button b{font-size:14px;white-space:nowrap}.pc .ystrip button[aria-pressed=true]{background:var(--panel2);border-color:var(--accent);border-top-width:3px}
+.pc .ystrip button.up[aria-pressed=true]{border-top-color:#7fa6c9}.pc .ystrip button.down[aria-pressed=true]{border-top-color:#cf8877}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.wk{display:contents}.wk span{background:var(--panel2);text-align:center;font-size:13px;color:var(--mute);padding:5px 0}
+.cd{background:var(--panel);min-height:56px;padding:5px;display:flex;flex-direction:column;gap:5px;min-width:0}.cd.x{background:var(--bg)}.cd.past{color:var(--mute)}.cd.past .ev2{opacity:.65}
+.dn2{font-size:14px;line-height:1.3;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}.dn2 i{font-style:normal;font-size:12px;color:var(--mute)}.cd.now{box-shadow:inset 0 0 0 1px var(--accent)}.cd.now .dn2,.cd.now .dn2 i:first-of-type{color:var(--accent);font-weight:700}
+.ev2{display:block;width:100%;background:var(--panel2);border:1px solid var(--line);border-left:3px solid #7fa6c9;border-radius:0 6px 6px 0;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:4px 6px;cursor:pointer;overflow-wrap:anywhere}.ev2 small{display:block;font-size:12px;color:var(--mute)}
+.ev2.hard{border-left:3px dashed #cf8877}.ev2.mon1{border-left-color:var(--accent)}
+.pD{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.pt{position:sticky;top:0;display:grid;grid-template-columns:repeat(4,auto);background:var(--panel);border-bottom:1px solid var(--line);z-index:1}.pt button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer;white-space:nowrap}.pt button:hover{color:var(--ink)}.pt button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.pb{padding:18px;display:grid;gap:12px;min-width:0}.pb>*{min-width:0}.pb h2{font-size:21px;line-height:1.45}.pb h2.nx{border-top:1px solid var(--line);padding-top:16px}.pb .k,.pb .mut{font-size:14px;color:var(--mute)}
+.pb .txt{font-size:15px;line-height:1.75;color:var(--txt)}.pb .txt p+p{margin-top:8px}.pb .txt ul{padding-left:1.1em;margin:2px 0 6px}
+.pb a.btn{text-align:center;text-decoration:none;color:var(--accent)}.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pn .btn{padding:9px 4px;letter-spacing:0}
+.pb .wa{background:none;border:0;padding:0}.pb .wa h4:first-child{margin-top:0}.pb .wcal .appin{padding:0}.pl3{display:grid;gap:8px}.wgo.one{grid-template-columns:1fr}
+.pt button:focus-visible{outline-offset:-3px!important}
+.pc button:focus-visible,#side button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+}
+@media(min-width:1360px){#app-way #wOut.pc{grid-template-columns:minmax(0,1fr) 380px}}
+@media(min-width:1000px) and (max-width:1180px){#app-way #wOut.pc{grid-template-columns:minmax(0,1fr) 290px;gap:16px}body{padding-left:192px;padding-right:18px}#side{width:174px;padding-inline:10px}.pc .ystrip button{font-size:11px}.pc .ystrip button b{font-size:13px}.pc .wtop{padding:16px}.pc .ev2{font-size:13px;padding:4px 5px}.pt button{font-size:13px}.ph h1{font-size:21px;letter-spacing:.02em}.ph .wyr{width:210px}.pas{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pas:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.pa b{justify-content:flex-start}}
+/* 滑鼠停在名詞上的說明 */
+#tip.near{bottom:auto;transform:none;width:min(360px,calc(100% - 24px));max-height:50vh}#tip.hov{pointer-events:none;padding-right:16px}
+
 </style>
 </head>
 <body>
 <div class="wrap">
+<div id="side"><div class="brand">占卜器</div>
 <nav class="mode" id="mode" aria-label="選擇占卜方式"><button type="button" data-m="way" aria-pressed="false">方向</button><button type="button" data-m="xlr" aria-pressed="true">小六壬</button><button type="button" data-m="astro" aria-pressed="false">星盤</button><button type="button" data-m="zw" aria-pressed="false">紫微</button></nav>
+<div class="swho"><label class="f" for="sWho">看誰的</label><select id="sWho"></select><button type="button" class="btn" id="sAdd">新增一個人</button></div></div>
 <div id="app-xlr">
 <header>
   <div><h1>小六壬</h1><div class="sub">左手掌訣 · 月日時起卦</div></div>
@@ -934,10 +979,11 @@ $("glossBody").innerHTML=Object.entries(DICT).map(([g,l])=>`<h3>${g}</h3><dl>${l
 const COMP=["西北","北","東北","西","中","東","西南","南","東南"];
 let tipFrom=null;
 function closeTip(){if($("tip").hidden)return;$("tip").hidden=true;if(tipFrom&&tipFrom.isConnected)tipFrom.focus({preventScroll:true})}
+const tipHTML=b=>b.dataset.t.split("|").map(k=>{const t=TERM[k];
+      return `<section><b>${t.n||k}</b><p>${t.d}</p>${t.c===undefined?"":`<div class="compass" aria-hidden="true">${COMP.map((x,i)=>`<span class="${i===t.c?"on":""}">${x}</span>`).join("")}</div>`}</section>`}).join("");
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-t]");
-  if(b){tipFrom=b;$("tip").innerHTML=`<button type="button" class="x" aria-label="關閉">×</button>`+b.dataset.t.split("|").map(k=>{const t=TERM[k];
-      return `<section><b>${t.n||k}</b><p>${t.d}</p>${t.c===undefined?"":`<div class="compass" aria-hidden="true">${COMP.map((x,i)=>`<span class="${i===t.c?"on":""}">${x}</span>`).join("")}</div>`}</section>`}).join("");
+  if(b){tipFrom=b;$("tip").innerHTML=`<button type="button" class="x" aria-label="關閉">×</button>`+tipHTML(b);
     $("tip").hidden=false;$("tip").querySelector(".x").focus({preventScroll:true});return}
   if(e.target.closest(".x")||!e.target.closest("#tip"))closeTip();
 });
@@ -1608,7 +1654,7 @@ const hm=ms=>{const d=new Date(ms);return `${part(d.getUTCHours())} ${d.getUTCHo
 const shift=id=>ch.shifts.find(s=>s.id===id);
 
 function show(i,quiet){
-  inp=i;ch=C.chart(i,set);if(!pt(pick))pick="sun";
+  inp=i;document.dispatchEvent(new CustomEvent("who",{detail:i}));ch=C.chart(i,set);if(!pt(pick))pick="sun";
   $("aOut").hidden=false;
   drawSum();drawWheel();drawRead();drawMore();drawSaved();
   if(!quiet)$("aOut").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1818,7 +1864,7 @@ $("aSaved").onclick=e=>{const o=e.target.closest(".open"),d=e.target.closest("[d
   if(o){const r={...AH[o.dataset.i]};writeForm(r);show(r)}
   if(d){if(d.dataset.sure){AH.splice(+d.dataset.del,1);put("astro_hist",AH);drawSaved()}else{d.dataset.sure=1;d.textContent="確定刪除？"}}};
 drawSaved();
-window.AU={setMode,store,setMe,patch,B,S,H,ASP,C,set,dm,si,wheel,starTerm,LEGEND,tbtn,sg,lg,load,put,aspText,get inp(){return inp},get saved(){return AH},same,reload(){readAH();drawSaved()},openSky(){},openNatal(){}};
+window.AU={setMode,store,setMe,patch,B,S,H,ASP,C,set,dm,si,wheel,starTerm,LEGEND,tbtn,sg,lg,load,put,aspText,get inp(){return inp},get saved(){return AH},same,reload(){readAH();drawSaved()},openSky(){},pickNatal(r){writeForm(r);show({...r},true)},openNatal(){}};
 })();
 
 </script>
@@ -2155,7 +2201,7 @@ function fresh(){ // 剛看過的星盤優先，其次是最近存的；刪掉�
   if(who&&!(AU.inp&&AU.same(who,AU.inp))&&!AU.saved.some(r=>AU.same(r,who))){who=null;picked=false}
   if(!picked)who=AU.inp||AU.saved.find(r=>r.me)||AU.saved[0]||null;
 }
-AU.openSky=(i,t)=>{if(t)tab=t;who={...i};picked=true;sub("sky");$("aSub").scrollIntoView({block:"start"})};
+AU.openSky=(i,t)=>{if(t)tab=t;who={...i};picked=true;document.dispatchEvent(new CustomEvent("who",{detail:who}));sub("sky");$("aSub").scrollIntoView({block:"start"})};
 $("aSub").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="sky")fresh();sub(b.dataset.s)};
 $("kTabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.k;draw()}};
 $("kWho").onchange=e=>{const v=e.target.value;picked=true;if(v!=="cur")who=v===""?null:{...AU.saved[+v]};draw()};
@@ -2728,7 +2774,7 @@ function drawWho(){
 }
 function form(on){adding=on;$("zForm").hidden=!on;$("zAdd").textContent=on?"取消新增":"新增一個人的生日"}
 function show(r,go){
-  who={...r};delete who.me;alt=false;pick="命宮";di=-1;yr=0;askSex=false;drawWho();
+  who={...r};delete who.me;alt=false;pick="命宮";di=-1;yr=0;askSex=false;drawWho();document.dispatchEvent(new CustomEvent("who",{detail:who}));
   if(r.unk){form(false);c0=null;$("zOut").hidden=false;$("zOut").innerHTML=`<div class="warn"><p>${esc(r.name||"這個人")}的出生時間還不知道。紫微斗數一定要有出生時間才能排盤，差兩小時結果就會不同。</p><p>可以查出生證明，或向戶政事務所詢問當年的出生登記資料。知道之後，按上面的「新增一個人的生日」重新填一次。</p></div>`;return}
   try{c0=Z.chart(r)}catch(e){console.error(e);toast("這個日期排不出命盤，請確認出生資料");return}
   form(false);$("zOut").hidden=false;draw();if(go)$("zOut").scrollIntoView({block:"start"});
@@ -2739,7 +2785,7 @@ function enter(){
   if(!who){const r=l.find(x=>x.me)||AU.inp||l[0];if(r){show(r);return}}
   drawWho();form(adding||!who);if(!who)$("zOut").hidden=true;
 }
-AU.zw={enter,submit(r){show(r,true)},open(r,v,n){view=v;show(r);if(n&&c0&&who.sex){yr=n;draw()}$("zOut").scrollIntoView({block:"start"})}};
+AU.zw={get who(){return who},enter,submit(r){show(r,true)},open(r,v,n){view=v||view;show(r);if(n&&c0&&who.sex){yr=n;draw()}$("zOut").scrollIntoView({block:"start"})}};
 $("zWho").onchange=e=>{const v=e.target.value;if(v!==""&&v!=="cur")show(AU.saved[+v])};
 $("zAdd").onclick=()=>{if(adding){form(false);return}form(true);$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aName").focus()};
 document.addEventListener("people",()=>{if($("app-zw").hidden)return;
@@ -2993,9 +3039,9 @@ return {WHEN,start,ics,google,NOTE};
 <script>
 (()=>{
 const Z=ZiweiCore,R=ZiweiRead,{B,S,H,ASP}=AU,DAY=864e5,A=WT.AREA;
-let who=null,c0=null,y=0,o=null,adding=false,aiText="",shown=0,mon=[],all=[],items=[],openM=new Set(),off=new Set(),when="am",calOpen=false;
+let who=null,c0=null,y=0,o=null,adding=false,aiText="",shown=0,mon=[],all=[],items=[],openM=new Set(),sel={i:0,j:0},pane="",parts={},off=new Set(),when="am",calOpen=false;
 try{const v=localStorage.getItem("way_when");if(WayCal.WHEN[v])when=v}catch(_){}
-const wide=matchMedia("(min-width:900px)"),zt=(k,t)=>tbtn("紫"+k,t||k);
+const pc=matchMedia("(min-width:1000px)"),zt=(k,t)=>tbtn("紫"+k,t||k);
 const WK="日一二三四五六",md=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`};
 const an=(k,kid=o.kid)=>kid&&k==="work"?"學習":A[k].n;
 const VERB={conj:"遇上",opp:"面對",square:"卡住",trine:"支持",sext:"幫助"};
@@ -3016,9 +3062,11 @@ const dayHTML=(x,open)=>{const d=new Date(x.t),n=WayCore.key(x.t)-WayCore.key(Da
 // 接下來 12 個月：前三個月先算好日子，其他的打開才算
 function months(now){const d=new Date(now);all=Array.from({length:12},(_,i)=>WayRead.month(who,c0,d.getFullYear(),d.getMonth()+i,AU.set.house,i>2));return all.slice(0,3)}
 const next=now=>mon.flatMap(m=>m.days).filter(x=>WayCore.key(x.t)>=WayCore.key(now)).slice(0,3);
+// 一個月的清單：第 0 個是「做一件事」，後面是挑出的日子
+const itemsOf=m=>[{t:m.from,id:"month",M:m.M,title:`這個月做一件事：${m.act}`,note:"",lab:"這個月做一件事",text:m.act,why:()=>monthWhy(m)},
+    ...m.days.map(x=>({t:x.t,id:x.a+"-"+x.k,M:m.M,title:`${an(x.a,m.kid)}｜${x.k==="soft"?"適合":"留意"}：${x.text}`,note:x.note,lab:`${an(x.a,m.kid)}・${x.k==="soft"?"適合":"留意"}`,text:x.text,why:()=>`<p>${x.note?x.note+"<br>":""}${dayWhy(x)}</p>`}))];
 function setItems(now){
-  items=mon.flatMap(m=>[{t:m.from,id:"month",M:m.M,title:`這個月做一件事：${m.act}`,note:"",lab:"這個月做一件事",text:m.act,why:()=>monthWhy(m)},
-    ...m.days.map(x=>({t:x.t,id:x.a+"-"+x.k,M:m.M,title:`${an(x.a,m.kid)}｜${x.k==="soft"?"適合":"留意"}：${x.text}`,note:x.note,lab:`${an(x.a,m.kid)}・${x.k==="soft"?"適合":"留意"}`,text:x.text,why:()=>`<p>${x.note?x.note+"<br>":""}${dayWhy(x)}</p>`}))])
+  items=mon.flatMap(itemsOf)
     .filter(x=>WayCal.start(x.t,when)-WayCal.WHEN[when].before*6e4>now);
   items.forEach(x=>x.key=WayCore.key(x.t)+x.id);
 }
@@ -3035,7 +3083,7 @@ function calHTML(){
     <p class="hint" style="margin:0">內容只有日期和那一句話，不含稱呼、生日和命盤。按「加到 Google」會把那一則交給 Google 日曆。不想要的提醒，請到行事曆裡刪除。</p>`;
 }
 function calBtn(){const n=chosen().length,b=$("wIcs");if(!b)return;b.disabled=!n;b.textContent=n?`存成行事曆檔（${n} 則）`:"先勾選想要的日子"}
-function drawCal(){setItems(Date.now());$("wCalIn").innerHTML=calHTML();calBtn()}
+function drawCal(){setItems(Date.now());if(!$("wCalIn"))return;$("wCalIn").innerHTML=calHTML();calBtn()}
 async function saveIcs(){
   setItems(Date.now());const l=chosen(),say=s=>$("wCalMsg").textContent=s;if(!l.length){drawCal();return}
   const name="占卜器提醒.ics",file=new File([WayCal.ics(l,when)],name,{type:"text/calendar"});
@@ -3050,24 +3098,23 @@ const tone=v=>v.s>v.t*1.5?"偏助力":v.t>v.s*1.5?"偏壓力":"有助力也有�
 const span2=(a,b)=>{const f=t=>{const d=new Date(t);return `${d.getFullYear()}/${d.getMonth()+1}`};return f(a)===f(b)?f(a):f(a)+"–"+f(b)};
 const seenLi=v=>`<li>${v.h?`${tbtn("星"+v.id,B[v.id].n)}走在你的${tbtn("宮"+(v.h-1),`第 ${v.h} 宮`)}（${H[v.h-1][0]}）`:`${tbtn("星"+v.id,B[v.id].n)}${VERB[v.asp]}你出生時的${tbtn("星"+v.to,B[v.to].n)}（${tbtn("相"+v.asp,ASP[v.asp].n)}）`}，${span2(v.from,v.end)}，${tone(v)}</li>`;
 const bars=q=>`<div class="wb"><span>助力</span><i><u style="width:${q.s}%"></u></i><em>${q.s}</em><span>壓力</span><i class="t"><u style="width:${q.t}%"></u></i><em>${q.t}</em></div>`;
-function areaCards(){
-  const S2=WayRead.seen(who,y,AU.set.house,o.areas);
-  return `<div class="wareas">${o.areas.map(k=>{const z=o.zw[k],p=o.P.pal[A[k].p],a=o.astro[k],hu=p.hua.map(x=>`<li>${x.star}帶著${zt(x.h)}：${ZT.HUASTAR[x.h][x.star]||ZT.TERM[x.h][0]}</li>`).join("");
-    return `<article class="wa"><h3>${an(k)}${k===o.go?`<span class="wtag">方向</span>`:k===o.care?`<span class="wtag care">${o.light?"留意":"照顧"}</span>`:""}</h3>
-      <h4>紫微 ${chip(z.state)}</h4>${bars(z)}${o.kid?"":`<p>${ZT.PAREA[A[k].p][z.state]}</p>`}<ul><li>主角是${p.major.map(x=>`${tbtn("紫"+x.n,x.n)}（${ZT.STAR[x.n].w}）`).join("、")}${p.borrowed?`，從${zt("對宮","正對面")}借來看`:""}</li>${hu}</ul>
-      <h4>星盤 ${chip(a.state)}</h4>${bars(a)}<ul>${S2[k].length?S2[k].map(seenLi).join(""):"<li>這一年沒有明顯的影響。</li>"}</ul></article>`}).join("")}</div>`;
+function areaCard(k){
+  const S2=WayRead.seen(who,y,AU.set.house,o.areas),z=o.zw[k],p=o.P.pal[A[k].p],a=o.astro[k],hu=p.hua.map(x=>`<li>${x.star}帶著${zt(x.h)}：${ZT.HUASTAR[x.h][x.star]||ZT.TERM[x.h][0]}</li>`).join("");
+  return `<div class="wa"><h4>紫微 ${chip(z.state)}</h4>${bars(z)}${o.kid?"":`<p>${ZT.PAREA[A[k].p][z.state]}</p>`}<ul><li>主角是${p.major.map(x=>`${tbtn("紫"+x.n,x.n)}（${ZT.STAR[x.n].w}）`).join("、")}${p.borrowed?`，從${zt("對宮","正對面")}借來看`:""}</li>${hu}</ul>
+    <h4>星盤 ${chip(a.state)}</h4>${bars(a)}<ul>${S2[k].length?S2[k].map(seenLi).join(""):"<li>這一年沒有明顯的影響。</li>"}</ul><div class="hint">數字是高過多少 % 的虛構命盤。星盤只列影響最多的兩項，時間是大約的範圍。</div></div>`;
 }
 // 一整年：每月一列，打開才看細節
 const LMN=["正","二","三","四","五","六","七","八","九","十","十一","十二"],PC={1:"up",0:"flat",[-1]:"down"};
 const flowLi=(f,m)=>`<li>${md(f.from)}–${md(f.end-DAY/2)}（農曆${LMN[(f.k-1)%12]}月）：比較順的是「${an(f.go,m.kid)}」${f.light?"，沒有特別吃力的地方":`，要照顧「${an(f.care,m.kid)}」`}。</li>`;
 const monthWhy=m=>`<p>${WT.MOOD[m.mood]}</p><p>${zt("流月")}的看法：</p><ul>${m.flows.map(f=>flowLi(f,m)).join("")}</ul>${m.say?`<p>${m.say}</p>`:""}`;
 const monthBody=m=>`${monthWhy(m)}<div class="wdays">${m.days.map(x=>dayHTML(x,true)).join("")}</div>`;
-const fill=d=>{const i=+d.dataset.m,b=d.querySelector(".in");if(b.firstChild)return;if(!all[i].days)all[i]=WayRead.month(who,c0,all[i].Y,all[i].M,AU.set.house);b.innerHTML=monthBody(all[i])};
-function yearHTML(W){
+const need=i=>all[i].days?all[i]:all[i]=WayRead.month(who,c0,all[i].Y,all[i].M,AU.set.house);
+const fill=d=>{const b=d.querySelector(".in");if(!b.firstChild)b.innerHTML=monthBody(need(+d.dataset.m))};
+function yearHTML(){
   const l=v=>all.filter(m=>m.plan===v).map(m=>m.M+1).join("、"),up=l(1),dn=l(-1);
   return `<p class="ysum">${up?`<b>適合推進：</b>${up} 月<br>`:""}${dn?`<b>適合放慢：</b>${dn} 月<br>`:""}${up&&dn?"其他月份":up||dn?"其餘":"12 個月都"}穩穩做就好。</p>
   <div class="ystrip">${all.map((m,i)=>`<button type="button" class="${PC[m.plan]}" data-ym="${i}" aria-label="看 ${m.Y} 年 ${m.M+1} 月，${WT.PLAN[m.plan]}"><b>${m.M+1} 月</b>${WT.PLAN[m.plan]}</button>`).join("")}</div>
-  <div class="ylist">${all.map((m,i)=>`${i&&m.M===0?`<div class="yy">${m.Y} 年</div>`:""}<details class="ym ${PC[m.plan]}" data-m="${i}"${W&&i<3||openM.has(i)?" open":""}><summary><b>${m.M+1} 月</b><span class="m"><small>${an(m.go,m.kid)}・${WT.PLAN[m.plan]}</small><p>${m.act}</p><small>流月順：${an(m.flow.go,m.kid)}${m.flow.light?"":`；要照顧：${an(m.flow.care,m.kid)}`}</small></span></summary><div class="in">${W&&i<3||openM.has(i)&&m.days?monthBody(m):""}</div></details>`).join("")}</div>
+  <div class="ylist">${all.map((m,i)=>`${i&&m.M===0?`<div class="yy">${m.Y} 年</div>`:""}<details class="ym ${PC[m.plan]}" data-m="${i}"${openM.has(i)?" open":""}><summary><b>${m.M+1} 月</b><span class="m"><small>${an(m.go,m.kid)}・${WT.PLAN[m.plan]}</small><p>${m.act}</p><small>流月順：${an(m.flow.go,m.kid)}${m.flow.light?"":`；要照顧：${an(m.flow.care,m.kid)}`}</small></span></summary><div class="in">${openM.has(i)&&m.days?monthBody(m):""}</div></details>`).join("")}</div>
   <div class="hint">推進或放慢，是看這個月對你的方向順不順，由星盤和流月合起來判斷。點開看每個月的日子和原因。</div>`;
 }
 
@@ -3082,34 +3129,101 @@ function draw(){
   const [a,b]=WayRead.range(y),name=esc(who.name||"你"),saved=AU.saved.find(r=>AU.same(r,who)),go=o.zw[o.go],care=o.zw[o.care],keep=$("wText")&&$("wText").classList.contains("on");
   const sw=yy.near?`<div class="wyr" role="group" aria-label="看哪一年">${[yy.a,yy.a+1].map(k=>{const r=WayRead.range(k);return `<button type="button" data-y="${k}" aria-pressed="${k===y}">${k} 年<small>${k===yy.a?`到 ${md(r[1]-DAY/2)}`:`${md(r[0])} 起`}</small></button>`}).join("")}</div>`:"";
   const ag=(k,v)=>`<p class="ag">${WT.AGREE[v]}${v==="no"?"。"+WT.AGREE2[k]:"。"}</p>`;
-  const W=wide.matches,cal=`<details class="gloss wcal" id="wCal" style="margin-top:${W?0:10}px"${calOpen||W?" open":""}><summary>放進手機行事曆，時間到提醒我</summary><div class="appin" id="wCalIn"></div></details>`;$("wOut").classList.toggle("wide",W);
-  $("wOut").innerHTML=`${W?`<div class="wL">`:""}<section>${sw}
+  const W=pc.matches,cal=`<details class="gloss wcal" id="wCal" style="margin-top:10px"${calOpen?" open":""}><summary>放進手機行事曆，時間到提醒我</summary><div class="appin" id="wCalIn"></div></details>`;$("wOut").classList.toggle("pc",W);
+  const why=`${W?"":`<table class="wtab"><thead><tr><th>方面</th><th>紫微</th><th>星盤</th></tr></thead><tbody>${o.areas.map(k=>`<tr><td><b>${an(k)}</b></td><td>${chip(o.zw[k].state)}</td><td>${chip(o.astro[k].state)}</td></tr>`).join("")}</tbody></table>`}
+      <p style="margin-top:10px">紫微的「${an(o.go)}」助力 ${go.s}、壓力 ${go.t}，是幾個方面裡最有利的；「${an(o.care)}」助力 ${care.s}、壓力 ${care.t}，最需要照顧。數字是高過多少 % 的虛構命盤。</p>
+      ${o.D?`<p>放在這十年裡看：${o.D.years[0]}–${o.D.years[1]} 年的主軸是${R.readPeriod(c0,[[o.D,1]],"dec").theme}。</p>`:""}`;
+  const how=`<p><b>重點由紫微決定</b>：比較這一年的${o.areas.map(an).join("、")}，助力最多的當方向，壓力最多的當提醒。十年的影響也算進去，力道減半。</p>
+      <p><b>星盤獨立檢查</b>：看這一年走得慢的星碰到你的哪些星，再和 ${WBASE.n.toLocaleString()} 張虛構星盤比較，所以兩邊看法可能不同。</p>
+      <p><b>日子由星盤挑</b>：天上的星和你的星對準、新月、滿月，以及行星開始或結束逆行的日子。每個月挑 3 天，整個月固定不變。1 月起就照新的一年挑。</p>
+      <p><b>${zt("流月")}</b>：每個農曆月走到命盤的一格，再加上那個月的四個標記；一年的影響減半、十年的再減半，和 ${ZBASE.n.toLocaleString()} 張虛構命盤比較。範圍最小、影響最輕，所以不會改掉這一年的方向，只用來安排步調。流月的算法各派不同，這裡用常見的「從流年起算正月」。</p>
+      <p>「兩邊都提到」大約每四次會出現一次，和碰巧的機會差不多，只代表兩套說法剛好一致，<b>不代表比較準</b>。比重是本程式自訂的，不是科學測量。</p>
+      <p>一年從農曆新年算起：${a?new Date(a).getFullYear()+"/"+md(a):""} 到 ${new Date(b-DAY/2).getFullYear()}/${md(b-DAY/2)}。</p>`;
+  const acts=`${saved&&saved.me?`<p style="font-size:15px;color:var(--mute)">這是預設的人，打開占卜器就會先看到這一頁。</p><button class="btn" type="button" id="wUnme">取消預設</button>`:`<button class="btn pri" type="button" id="wMe">設為預設的人</button><div class="hint" style="margin:0">設定後，打開占卜器就會先看到這一頁。出生資料只會存在這台裝置，共用的電腦或手機不建議存。</div>`}
+    <div class="copyrow"><button class="btn pri" type="button" id="wCopy">複製問 AI</button><button class="btn" type="button" id="wView" aria-expanded="${!!keep}" style="width:auto">預覽</button></div>
+    <div class="hint" style="margin:0">內容不含稱呼、生日和出生地。</div><pre id="wText"></pre>`;
+  if(W){parts={why,how,acts,keep,ag};aiText=ai();setItems(now);drawPC(name);return}
+  $("wOut").innerHTML=`<section>${sw}
     <div class="wtop"><div class="k"><span>${name}的 ${y} 年方向</span><span class="wtag">${an(o.go)}</span></div>
       <h2>${o.goText}</h2><p>${WT.WHY[go.state]}${o.goBoth&&!o.kid?WT.BOTH.go:""}</p>${ag("go",o.goSame)}
       <div class="c"><div class="k"><span>${o.light?"稍微留意":"要照顧的"}</span><span class="wtag care">${an(o.care)}</span></div>
       <p style="margin-top:6px">${o.light?WT.LIGHT+(o.kid?"":o.careText.slice(o.careText.indexOf("。")+1)):o.careText+(o.careBoth&&!o.kid?WT.BOTH.care:"")}</p>${o.light?"":ag("care",o.careSame)}</div></div></section>
   ${o.kid?`<div class="warn" style="margin:0"><p>內容是給大人陪伴孩子時參考的，不要拿來要求孩子。</p></div>`:""}${edge()}
   <section class="wact"><span>${mon[0].M+1} 月做一件事・${mk}</span><b>${o.act}</b><p>${WT.MOOD[o.mood]}${other?`這裡和下面的日子，都照 ${mon[0].Y} 年的方向挑。`:""}</p></section>
-  ${W?`<section><div class="sec" style="margin-top:0">${o.areas.length===4?"四":"三"} 個 方 面 對 照</div>${areaCards()}<div class="hint">數字是高過多少 % 的虛構命盤。星盤只列影響最多的兩項，時間是大約的範圍。</div></section><section>${cal}</section></div><div class="wR">`:""}
-  <section><div class="sec" style="margin-top:0">${W?"一 整 年 的 規 劃":"接 下 來 的 日 子"}</div>${W?yearHTML(W):o.days.length?`<div class="wdays">${o.days.map(dayHTML).join("")}</div><div class="hint">每個月固定挑 3 天，這裡列出最近的 ${o.days.length} 個。點一下看原因。</div>`:`<p class="side">最近沒有特別明顯的日子，照自己的步調走就好。</p>`}
-    </section>${W?"":`<section><div class="sec" style="margin-top:0">一 整 年 的 規 劃</div>${yearHTML(W)}</section><section>${cal}</section>`}
-  <section><details class="gloss" style="margin-top:0"${W?" open":""}><summary>為什麼是這個方向</summary><div class="appin">
-      ${W?"":`<table class="wtab"><thead><tr><th>方面</th><th>紫微</th><th>星盤</th></tr></thead><tbody>${o.areas.map(k=>`<tr><td><b>${an(k)}</b></td><td>${chip(o.zw[k].state)}</td><td>${chip(o.astro[k].state)}</td></tr>`).join("")}</tbody></table>`}
-      <p style="margin-top:10px">紫微的「${an(o.go)}」助力 ${go.s}、壓力 ${go.t}，是幾個方面裡最有利的；「${an(o.care)}」助力 ${care.s}、壓力 ${care.t}，最需要照顧。數字是高過多少 % 的虛構命盤。</p>
-      ${o.D?`<p>放在這十年裡看：${o.D.years[0]}–${o.D.years[1]} 年的主軸是${R.readPeriod(c0,[[o.D,1]],"dec").theme}。</p>`:""}</div></details>
+  <section><div class="sec" style="margin-top:0">接 下 來 的 日 子</div>${o.days.length?`<div class="wdays">${o.days.map(dayHTML).join("")}</div><div class="hint">每個月固定挑 3 天，這裡列出最近的 ${o.days.length} 個。點一下看原因。</div>`:`<p class="side">最近沒有特別明顯的日子，照自己的步調走就好。</p>`}
+    </section><section><div class="sec" style="margin-top:0">一 整 年 的 規 劃</div>${yearHTML()}</section><section>${cal}</section>
+  <section><details class="gloss" style="margin-top:0"><summary>為什麼是這個方向</summary><div class="appin">
+      ${why}</div></details>
     <details class="gloss" style="margin-top:10px"><summary>怎麼算的</summary><div class="appin">
-      <p><b>重點由紫微決定</b>：比較這一年的${o.areas.map(an).join("、")}，助力最多的當方向，壓力最多的當提醒。十年的影響也算進去，力道減半。</p>
-      <p><b>星盤獨立檢查</b>：看這一年走得慢的星碰到你的哪些星，再和 ${WBASE.n.toLocaleString()} 張虛構星盤比較，所以兩邊看法可能不同。</p>
-      <p><b>日子由星盤挑</b>：天上的星和你的星對準、新月、滿月，以及行星開始或結束逆行的日子。每個月挑 3 天，整個月固定不變。1 月起就照新的一年挑。</p>
-      <p><b>${zt("流月")}</b>：每個農曆月走到命盤的一格，再加上那個月的四個標記；一年的影響減半、十年的再減半，和 ${ZBASE.n.toLocaleString()} 張虛構命盤比較。範圍最小、影響最輕，所以不會改掉這一年的方向，只用來安排步調。流月的算法各派不同，這裡用常見的「從流年起算正月」。</p>
-      <p>「兩邊都提到」大約每四次會出現一次，和碰巧的機會差不多，只代表兩套說法剛好一致，<b>不代表比較準</b>。比重是本程式自訂的，不是科學測量。</p>
-      <p>一年從農曆新年算起：${a?new Date(a).getFullYear()+"/"+md(a):""} 到 ${new Date(b-DAY/2).getFullYear()}/${md(b-DAY/2)}。</p></div></details></section>
-  ${W?"</div>":""}<section class="wgo"><button type="button" class="btn" id="wZw">看紫微的 ${y} 年</button><button type="button" class="btn" id="wSky">看星盤的未來一年</button></section>
+      ${how}</div></details></section>
+  <section class="wgo"><button type="button" class="btn" id="wZw">看紫微的 ${y} 年</button><button type="button" class="btn" id="wSky">看星盤的未來一年</button></section>
   <section class="zacts"><div class="sec" style="margin:0">存 起 來 與 分 享</div>
-    ${saved&&saved.me?`<p style="font-size:15px;color:var(--mute)">這是預設的人，打開占卜器就會先看到這一頁。</p><button class="btn" type="button" id="wUnme">取消預設</button>`:`<button class="btn pri" type="button" id="wMe">設為預設的人</button><div class="hint" style="margin:0">設定後，打開占卜器就會先看到這一頁。出生資料只會存在這台裝置，共用的電腦或手機不建議存。</div>`}
-    <div class="copyrow"><button class="btn pri" type="button" id="wCopy">複製問 AI</button><button class="btn" type="button" id="wView" aria-expanded="${!!keep}" style="width:auto">預覽</button></div>
-    <div class="hint" style="margin:0">內容不含稱呼、生日和出生地。</div><pre id="wText"></pre></section>`;
+    ${acts}</section>`;
   drawCal();aiText=ai();$("wText").textContent=aiText;if(keep)$("wText").classList.add("on");
+}
+// ---- 電腦版：中間是總覽和大月曆，右邊固定放細節
+const YM=m=>`${m.Y} 年 ${m.M+1} 月`,TABS=[["","細節"],["cal","行事曆"],["how","怎麼算"],["save","存與分享"]];
+const gap=t=>{const n=WayCore.key(t)-WayCore.key(Date.now());return n<0?"已過":n===0?"今天":n===1?"明天":n+" 天後"};
+function drawPC(name){
+  const go=o.zw[o.go],yy=years(),v=(k,s)=>`<b>${an(k)}</b>${s}`;
+  const sw=yy.near?`<div class="wyr" role="group" aria-label="看哪一年">${[yy.a,yy.a+1].map(k=>{const r=WayRead.range(k);return `<button type="button" data-y="${k}" aria-pressed="${k===y}">${k} 年<small>${k===yy.a?`到 ${md(r[1]-DAY/2)}`:`${md(r[0])} 起`}</small></button>`}).join("")}</div>`:"";
+  $("wOut").innerHTML=`<div class="pM">
+    <div class="ph"><h1>${name}的 ${y} 年方向</h1>${sw}</div>
+    <section class="wtop"><div><div class="k"><span>適合投入</span><span class="wtag">${an(o.go)}</span></div><h2>${o.goText}</h2><p>${WT.WHY[go.state]}${o.goBoth&&!o.kid?WT.BOTH.go:""}</p>${parts.ag("go",o.goSame)}</div>
+      <div class="c"><div class="k"><span>${o.light?"稍微留意":"要照顧的"}</span><span class="wtag care">${an(o.care)}</span></div><p>${o.light?WT.LIGHT+(o.kid?"":o.careText.slice(o.careText.indexOf("。")+1)):o.careText+(o.careBoth&&!o.kid?WT.BOTH.care:"")}</p>${o.light?"":parts.ag("care",o.careSame)}</div></section>
+    ${o.kid?`<div class="warn" style="margin:0"><p>內容是給大人陪伴孩子時參考的，不要拿來要求孩子。</p></div>`:""}${edge()}
+    <section class="pas" id="pAreas"></section>
+    <section id="pCal" aria-label="月曆"></section></div>
+  <aside class="pD" id="pDet" aria-label="細節"></aside>`;
+  if(sel.i>11||pane.startsWith("a:")&&!o.areas.includes(pane.slice(2))){sel={i:0,j:0};pane=""}
+  paint();
+}
+function calGrid(){
+  const m=need(sel.i),n=new Date(m.Y,m.M+1,0).getDate(),w0=new Date(m.Y,m.M,1).getDay(),k0=WayCore.key(new Date(m.Y,m.M,1)),nk=WayCore.key(Date.now()),L=itemsOf(m);
+  const ev=(j,c,a,b)=>`<button type="button" class="ev2 ${c}" data-j="${j}" aria-pressed="${!pane&&sel.j===j}"><small>${a}</small>${b}</button>`;
+  const cells=Array.from({length:n},(_,q)=>{const k=k0+q,f=m.flows.find(x=>WayCore.key(x.from)===k);
+    return `<div class="cd${k===nk?" now":""}${k<nk?" past":""}"><span class="dn2">${q+1}${k===nk?"<i>今天</i>":""}${f?`<i>農曆${LMN[(f.k-1)%12]}月起</i>`:""}</span>${q?"":ev(0,"mon1","本月做一件事",m.act)}${m.days.map((x,j)=>WayCore.key(x.t)===k?ev(j+1,x.k,`${an(x.a,m.kid)}・${x.k==="soft"?"適合":"留意"}`,L[j+1].text):"").join("")}</div>`});
+  return `<div class="pch"><h2>${YM(m)}</h2><span class="pl ${PC[m.plan]}">${WT.PLAN[m.plan]}</span><span class="fl">流月順：${an(m.flow.go,m.kid)}${m.flow.light?"":`；要照顧：${an(m.flow.care,m.kid)}`}</span>
+      <span class="nv"><button type="button" class="btn" data-mv="-1" aria-label="上個月"${sel.i?"":" disabled"}>‹</button><button type="button" class="btn" data-mv="0"${sel.i?"":" disabled"}>本月</button><button type="button" class="btn" data-mv="1" aria-label="下個月"${sel.i<11?"":" disabled"}>›</button></span></div>
+    <div class="ystrip">${all.map((x,i)=>`<button type="button" class="${PC[x.plan]}" data-ym="${i}" aria-pressed="${i===sel.i}" aria-label="看 ${YM(x)}，${WT.PLAN[x.plan]}"><b>${x.M+1} 月</b>${WT.PLAN[x.plan]}</button>`).join("")}</div>
+    <div class="cg"><div class="wk">${[...WK].map(x=>`<span>${x}</span>`).join("")}</div>${'<div class="cd x"></div>'.repeat(w0)}${cells.join("")}${'<div class="cd x"></div>'.repeat((7-(w0+n)%7)%7)}</div>
+    <div class="hint">點日子或月份，右邊會顯示原因。也可以按鍵盤的 ← → 一則一則看，會自動跨月。</div>`;
+}
+function detail(){
+  if(pane==="cal")return `<h2>放進手機行事曆</h2><p class="mut">列出最近三個月。更後面的日子，可以在月曆上點開，單獨加到 Google。</p><div class="wcal"><div class="appin" id="wCalIn"></div></div>`;
+  if(pane==="how")return `<h2>為什麼是這個方向</h2><div class="txt">${parts.why}</div><h2 class="nx">怎麼算的</h2><div class="txt">${parts.how}</div>`;
+  if(pane==="save")return `<h2>存起來與分享</h2><div class="zacts">${parts.acts}</div>`;
+  if(pane){const k=pane.slice(2);return `<h2>${an(k)}${k===o.go?` <span class="wtag">方向</span>`:k===o.care?` <span class="wtag care">${o.light?"留意":"照顧"}</span>`:""}</h2>${areaCard(k)}<div class="wgo one"><button type="button" class="btn" id="wZw">看紫微的 ${y} 年</button><button type="button" class="btn" id="wSky">看星盤的未來一年</button></div>`}
+  const m=need(sel.i),L=itemsOf(m),x=L[sel.j],d=new Date(x.t);
+  const ok=WayCal.start(x.t,when)-WayCal.WHEN[when].before*6e4>Date.now(),g=ok?`<a class="btn" href="${esc(WayCal.google(x,when))}" target="_blank" rel="noopener noreferrer">加到 Google 日曆</a>`:"";
+  const nav=`<div class="pn"><button type="button" class="btn" data-st="-1"${sel.i||sel.j?"":" disabled"}>← 上一則</button><button type="button" class="btn" data-st="1"${sel.i<11||sel.j<L.length-1?"":" disabled"}>下一則 →</button></div>`;
+  if(!sel.j)return `<div class="k">${YM(m)}・${WT.PLAN[m.plan]}</div><h2>${m.act}</h2><p class="mut">這個月做一件事・${an(m.go,m.kid)}</p><div class="txt">${monthWhy(m)}</div><div class="pl3">${m.days.map((q,j)=>`<button type="button" class="ev2 ${q.k}" data-j="${j+1}"><small>${md(q.t)}（${WK[new Date(q.t).getDay()]}）${an(q.a,m.kid)}・${q.k==="soft"?"適合":"留意"}</small>${q.text}</button>`).join("")}</div>${g}${nav}`;
+  const q=m.days[sel.j-1];
+  return `<div class="k">${d.getMonth()+1} 月 ${d.getDate()} 日（週${WK[d.getDay()]}）・${gap(x.t)}</div><h2>${x.text}</h2><p class="mut"><span class="pl ${q.k==="soft"?"up":"down"}">${q.k==="soft"?"適合":"留意"}</span> ${an(q.a,m.kid)}</p><div class="txt">${x.why()}</div>${g}${nav}`;
+}
+function paint(top){
+  $("pAreas").innerHTML=o.areas.map(k=>`<button type="button" class="pa" data-area="${k}" aria-pressed="${pane==="a:"+k}"><b>${an(k)}${k===o.go?`<span class="wtag">方向</span>`:k===o.care?`<span class="wtag care">${o.light?"留意":"照顧"}</span>`:""}</b><span>紫微 ${chip(o.zw[k].state)}</span><span>星盤 ${chip(o.astro[k].state)}</span></button>`).join("");
+  $("pCal").innerHTML=calGrid();
+  $("pDet").innerHTML=`<div class="pt" role="group" aria-label="右邊要看什麼">${TABS.map(([k,t])=>`<button type="button" data-pane="${k}" aria-pressed="${k===(pane.startsWith("a:")?"":pane)}">${t}</button>`).join("")}</div><div class="pb">${detail()}</div>`;
+  if(top)$("pDet").scrollTop=0;
+  if(pane==="cal")drawCal();
+  if($("wText")){$("wText").textContent=aiText;if(parts.keep)$("wText").classList.add("on")}
+}
+function step(d){let {i,j}=sel;j+=d;if(j<0){if(!i)return;i--;j=need(i).days.length}else if(j>need(i).days.length){if(i>10)return;i++;j=0}sel={i,j};pane="";paint(true)}
+document.addEventListener("keydown",e=>{
+  if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!pc.matches||$("app-way").hidden||!$("pCal")||!$("tip").hidden||e.target.closest("input,select,textarea"))return;
+  e.preventDefault();step(e.key==="ArrowLeft"?-1:1);const b=$("pCal").querySelector(`[data-j="${sel.j}"]`);if(b){b.focus({preventScroll:true});b.parentNode.scrollIntoView({block:"nearest"})}
+});
+function pcClick(b){
+  const D=b.dataset,back=q=>{const x=$("wOut").querySelector(q);if(x)x.focus({preventScroll:true})};
+  if(D.j!==undefined){sel={i:sel.i,j:+D.j};pane="";paint(true);back(`#pCal [data-j="${D.j}"]`)}
+  else if(D.ym!==undefined){sel={i:+D.ym,j:0};pane="";paint(true);back(`[data-ym="${D.ym}"]`)}
+  else if(D.mv!==undefined){sel={i:+D.mv?Math.max(0,Math.min(11,sel.i+ +D.mv)):0,j:0};pane="";paint(true);back(`[data-mv="${D.mv}"]:not(:disabled)`)}
+  else if(D.st!==undefined){step(+D.st);back(`[data-st="${D.st}"]:not(:disabled)`)}
+  else if(D.area!==undefined){pane=pane==="a:"+D.area?"":"a:"+D.area;paint(true);back(`[data-area="${D.area}"]`)}
+  else if(D.pane!==undefined){pane=D.pane;paint(true);back(`[data-pane="${D.pane}"]`)}
+  else return false;
+  return true;
 }
 function ai(){
   const st=q=>`助力 ${q.s}、壓力 ${q.t}`;
@@ -3133,26 +3247,27 @@ function render(){
   try{c0=Z.chart(who)}catch(e){console.error(e);c0=null;box(`<div class="warn" style="margin:0"><p>這個日期排不出命盤，請確認出生資料。</p></div>`);return}
   $("wOut").hidden=false;draw();
 }
-function show(r,go){who={...r};delete who.me;y=0;off.clear();openM.clear();drawWho();form(false);render();if(go)$("wOut").scrollIntoView({block:"start"})}
+function show(r,go){who={...r};delete who.me;y=0;off.clear();openM.clear();sel={i:0,j:0};if(pane.startsWith("a:"))pane="";drawWho();form(false);$("wOut").classList.remove("pc");render();document.dispatchEvent(new CustomEvent("who",{detail:who}));if(go)$("wOut").scrollIntoView({block:"start"})}
 function enter(){
   const l=AU.saved;
   if(who){const s=l.find(r=>AU.same(r,who));if(s){who={...s};delete who.me}else if(!(AU.inp&&AU.same(who,AU.inp))&&!c0)who=null}
   if(!who){const r=l.find(x=>x.me)||AU.inp||l[0];if(r){show(r);return}}
   drawWho();form(adding||!who);if(who)render();else $("wOut").hidden=true;
 }
-AU.way={enter,submit(r){show(r,true)}};
+AU.way={enter,submit(r){show(r,true)},open(r){show(r)},get who(){return who}};
 $("wWho").onchange=e=>{const v=e.target.value;if(v!==""&&v!=="cur")show(AU.saved[+v])};
 $("wAdd").onclick=()=>{if(adding){form(false);return}form(true);$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aName").focus()};
 document.addEventListener("people",()=>{if($("app-way").hidden)return;if(who&&!isSaved(who)&&!c0)who=null;enter()});
-wide.addEventListener("change",()=>{if(!$("app-way").hidden&&c0)draw()});
+pc.addEventListener("change",()=>{if(!$("app-way").hidden&&c0)draw()});
 // 隔天再打開時，更新日子
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("app-way").hidden&&c0&&shown!==WayCore.key(Date.now()))draw()});
-$("wOut").addEventListener("toggle",e=>{const d=e.target;if(d.classList.contains("ym")){const i=+d.dataset.m;if(d.open){fill(d);openM.add(i)}else openM.delete(i);return}if(e.target.id==="wCal"&&!wide.matches)calOpen=e.target.open},true);
+$("wOut").addEventListener("toggle",e=>{const d=e.target;if(d.classList.contains("ym")){const i=+d.dataset.m;if(d.open){fill(d);openM.add(i)}else openM.delete(i);return}if(e.target.id==="wCal")calOpen=e.target.open},true);
 $("wOut").addEventListener("change",e=>{const t=e.target;
   if(t.id==="wWhen"){when=t.value;try{localStorage.setItem("way_when",when)}catch(_){}drawCal();$("wWhen").focus({preventScroll:true})}
   if(t.dataset.c){if(t.checked)off.delete(t.dataset.c);else off.add(t.dataset.c);calBtn()}});
 $("wOut").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||b.dataset.t)return;
+  if(pc.matches&&c0&&pcClick(b))return;
   if(b.dataset.y){y=+b.dataset.y;draw();$("wOut").querySelector(`[data-y="${y}"]`).focus({preventScroll:true});return}
   if(b.dataset.sex){const old={...who};who.sex=b.dataset.sex;if(!AU.patch(old,{sex:who.sex}))render();$("wOut").scrollIntoView({block:"start"});return}
   if(b.dataset.ym){const d=$("wOut").querySelector(`.ym[data-m="${b.dataset.ym}"]`);fill(d);d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"});d.querySelector("summary").focus({preventScroll:true});return}
@@ -3162,11 +3277,65 @@ $("wOut").addEventListener("click",async e=>{
   if(b.id==="wSky"){const r={...who};AU.setMode("astro",true);AU.openSky(r,"year")}
   if(b.id==="wMe"){if(AU.setMe(who))toast("已設為預設")}
   if(b.id==="wUnme"){if(AU.setMe(null))toast("已取消預設")}
-  if(b.id==="wView")b.setAttribute("aria-expanded",$("wText").classList.toggle("on"));
+  if(b.id==="wView"){const v=$("wText").classList.toggle("on");b.setAttribute("aria-expanded",v);parts.keep=v}
   if(b.id==="wCopy"){try{await navigator.clipboard.writeText(aiText);toast("已複製，可直接貼給 AI")}
     catch(_){const t=$("wText");t.classList.add("on");const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("請長按選取的文字複製")}}
 });
 if(!$("app-way").hidden)AU.setMode("way");
+})();
+
+</script>
+<script>
+// 電腦版：左側選人、滑鼠停留就看名詞說明
+(()=>{
+const pc=matchMedia("(min-width:1000px)"),hov=matchMedia("(hover:hover)"),tip=$("tip");
+let cur=null;
+const lab=r=>`${r.me?"★ ":""}${r.name||"未命名"}（${r.y}/${r.m}/${r.d}）`,tab=()=>$("mode").querySelector("[aria-pressed=true]").dataset.m;
+function draw(){
+  const l=AU.saved,i=cur?l.findIndex(r=>AU.same(r,cur)):-1,m=tab();
+  document.body.classList.toggle("way",m==="way");
+  document.querySelector(".swho").hidden=m==="xlr";
+  $("sWho").innerHTML=(cur&&i<0?`<option value="cur">${esc(lab({...cur,me:false}))}・還沒存</option>`:"")+l.map((r,k)=>`<option value="${k}">${esc(lab(r))}</option>`).join("")+(cur?"":`<option value="" selected>${l.length?"請選一個人":"還沒有資料"}</option>`);
+  if(cur)$("sWho").value=i<0?"cur":String(i);
+  const f=m==="way"?$("wForm"):m==="zw"?$("zForm"):null;$("sAdd").textContent=f&&!f.hidden&&cur?"取消新增":"新增一個人";
+}
+function open(r){
+  const m=tab();
+  if(m==="way")AU.way.open(r);else if(m==="zw")AU.zw.open(r);
+  else if(m==="astro"){if($("sky").hidden)AU.pickNatal(r);else AU.openSky(r)}
+}
+document.addEventListener("who",e=>{const {me,...r}=e.detail;cur=r;draw()});
+document.addEventListener("people",()=>{if(cur&&!AU.saved.some(r=>AU.same(r,cur))&&!(AU.way.who&&AU.same(AU.way.who,cur))&&!(AU.inp&&AU.same(AU.inp,cur))&&!(AU.zw.who&&AU.same(AU.zw.who,cur)))cur=null;draw()});
+$("sWho").onchange=e=>{const v=e.target.value;if(v!==""&&v!=="cur"){open(AU.saved[+v]);scrollTo(0,0)}};
+$("sAdd").onclick=()=>{const m=tab();
+  if(m==="astro"){if(!$("sky").hidden)$("aSub").querySelector("[data-s=natal]").click();$("aForm").reset();$("aForm").dispatchEvent(new Event("input"));$("aForm").scrollIntoView({block:"start"});$("aName").focus({preventScroll:true})}
+  else{$(m==="zw"?"zAdd":"wAdd").click();if(!$(m==="zw"?"zForm":"wForm").hidden)scrollTo(0,0)}
+  draw()};
+// 換頁時帶著同一個人；各頁打開時會先放預設的人，所以要在那之前記住
+let was=null;$("mode").addEventListener("click",()=>{was=cur},true);
+$("mode").addEventListener("click",e=>{if(!e.target.closest("button"))return;const m=tab(),c=was;
+  if(pc.matches&&c){const w=m==="way"?AU.way.who:m==="zw"?AU.zw.who:m==="astro"&&$("sky").hidden?AU.inp:c;if(!w||!AU.same(w,c))open(c)}
+  draw();if(pc.matches)scrollTo(0,0)});
+
+// ---- 名詞說明：滑過去就看，點了會固定
+let t=0,on=null;
+function place(b){
+  tip.classList.add("near");tip.style.left=tip.style.top="0";
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,below=r.bottom+8+h<innerHeight-8;
+  tip.style.left=Math.max(12,Math.min(innerWidth-w-24,r.left))+"px";tip.style.top=(below?r.bottom+8:Math.max(8,r.top-h-8))+"px";
+}
+const reset=()=>{tip.classList.remove("near","hov");tip.style.left=tip.style.top=""};
+function leave(){clearTimeout(t);on=null;if(tip.classList.contains("hov")){tip.hidden=true;reset()}}
+document.addEventListener("mouseover",e=>{
+  if(!pc.matches||!hov.matches)return;const b=e.target.closest("[data-t]");if(b===on)return;leave();
+  if(!b||!tip.hidden)return;on=b;
+  t=setTimeout(()=>{if(on!==b||!b.isConnected||!tip.hidden)return;tip.innerHTML=tipHTML(b);tip.hidden=false;tip.classList.add("hov");place(b)},180);
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");clearTimeout(t);tip.classList.remove("hov");if(b&&pc.matches&&!tip.hidden)place(b);else if(tip.hidden||!pc.matches)reset()});
+addEventListener("scroll",leave,{passive:true,capture:true});
+document.addEventListener("keydown",leave);
+pc.addEventListener("change",()=>{leave();reset();draw()});
+cur=AU.way.who||AU.zw.who||AU.inp||null;draw();
 })();
 
 </script>
