@@ -2,7 +2,7 @@
   "id": "./",
   "name": "占卜器",
   "short_name": "占卜器",
-  "description": "小六壬、西方星盤，以及現在與未來的盤勢",
+  "description": "小六壬、西方星盤、紫微斗數，以及現在與未來的盤勢",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",
